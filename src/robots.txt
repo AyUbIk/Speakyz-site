@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /codes.html
+Sitemap: https://speakyz.uz/sitemap.xml

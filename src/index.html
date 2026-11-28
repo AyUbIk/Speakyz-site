@@ -7,17 +7,95 @@ try{if(!localStorage.getItem("sz_lite_v")){localStorage.removeItem("sz_lite");lo
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.add("js")</script>
+<script>
+/* двойная отправка: вторая отправка той же формы в течение 4 секунд игнорируется */
+document.addEventListener("submit",function(e){var f=e.target;if(!f||f.tagName!=="FORM")return;if(f.dataset.szSent==="1"){e.preventDefault();e.stopImmediatePropagation();return}f.dataset.szSent="1";setTimeout(function(){f.dataset.szSent=""},4000)},true);
+</script>
+<script>
+/* таймаут 25 с для всех запросов к воркеру: при плохой сети запрос не висит бесконечно */
+(function(){var f=window.fetch;if(!f||!window.AbortSignal||!AbortSignal.timeout)return;window.fetch=function(u,o){try{var s=String(u&&u.url||u);if(window.SZ_API&&s.indexOf(window.SZ_API)===0&&!(o&&o.signal)){o=Object.assign({},o||{},{signal:AbortSignal.timeout(25000)})}}catch(e){}return f.call(this,u,o)}})();
+</script>
+
 <script src="config.js"></script>
 <script src="voice.js?v=3"></script>
-<title>Speakyz — курсы английского и IELTS онлайн</title>
-<meta name="description" content="Разговорные клубы, подготовка к IELTS и индивидуальные уроки английского онлайн. Первый урок Speaking бесплатный.">
+<title>Speakyz — курсы английского и подготовка к IELTS онлайн в Узбекистане</title>
+<meta name="description" content="Speakyz (Спикизис): разговорные клубы, подготовка к IELTS и индивидуальные уроки английского онлайн в Узбекистане. Первый урок Speaking бесплатный.">
+<link rel="canonical" href="https://speakyz.uz/">
+<!-- TODO(владелец): вставьте код подтверждения сайта из Яндекс Вебмастер и Google Search Console: <meta name="yandex-verification" content="КОД"> и <meta name="google-site-verification" content="КОД"> -->
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="canonical" href="https://speakyz.uz/">
 <meta property="og:locale" content="ru_RU"><meta property="og:locale:alternate" content="uz_UZ"><meta property="og:locale:alternate" content="en_US"><meta property="og:type" content="website"><meta property="og:site_name" content="Speakyz"><meta property="og:title" content="Speakyz — курсы английского и IELTS онлайн"><meta property="og:description" content="Разговорные клубы, подготовка к IELTS и индивидуальные уроки английского онлайн. Первый урок Speaking бесплатный."><meta property="og:url" content="https://speakyz.uz/"><meta property="og:image" content="https://speakyz.uz/og.png"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"EducationalOrganization","@id":"https://speakyz.uz/#org","name":"Speakyz","url":"https://speakyz.uz/","description":"Онлайн-школа английского языка и подготовки к IELTS.","areaServed":"UZ","telephone":["+998971115070","+998881115070"],"sameAs":["https://t.me/SpeakyzEnglish","https://www.instagram.com/speakyz_engl","https://www.youtube.com/@speakyz"]},{"@type":"WebSite","url":"https://speakyz.uz/","name":"Speakyz","inLanguage":["ru","uz","en"]},{"@type":"Product","name":"Speaking 8.0 (PDF)","brand":"Speakyz","offers":{"@type":"Offer","price":"100000","priceCurrency":"UZS","availability":"https://schema.org/InStock","url":"https://speakyz.uz/#shop"}}]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&family=Onest:wght@400;500;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;500;700&family=Onest:wght@400;500;700;800&display=swap"></noscript>
+
+<noscript></noscript>
+<style id="fonts">
+/* шрифты раздаются с нашего сайта (папка fonts/), без запросов к Google */
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-300-normal.woff") format("woff");font-weight:300;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-400-normal.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-500-normal.woff") format("woff");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-600-normal.woff") format("woff");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-700-normal.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-800-normal.woff") format("woff");font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-900-normal.woff") format("woff");font-weight:900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-ext-300-normal.woff") format("woff");font-weight:300;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-ext-400-normal.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-ext-500-normal.woff") format("woff");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-ext-600-normal.woff") format("woff");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-ext-700-normal.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-ext-800-normal.woff") format("woff");font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Figtree";src:url("fonts/figtree-latin-ext-900-normal.woff") format("woff");font-weight:900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-100-normal.woff") format("woff");font-weight:100;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-200-normal.woff") format("woff");font-weight:200;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-300-normal.woff") format("woff");font-weight:300;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-400-normal.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-500-normal.woff") format("woff");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-600-normal.woff") format("woff");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-700-normal.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-800-normal.woff") format("woff");font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-900-normal.woff") format("woff");font-weight:900;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-ext-100-normal.woff") format("woff");font-weight:100;font-style:normal;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-ext-200-normal.woff") format("woff");font-weight:200;font-style:normal;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-ext-300-normal.woff") format("woff");font-weight:300;font-style:normal;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-ext-400-normal.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-ext-500-normal.woff") format("woff");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-ext-600-normal.woff") format("woff");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-ext-700-normal.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-ext-800-normal.woff") format("woff");font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Onest";src:url("fonts/onest-cyrillic-ext-900-normal.woff") format("woff");font-weight:900;font-style:normal;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-100-normal.woff") format("woff");font-weight:100;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-200-normal.woff") format("woff");font-weight:200;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-300-normal.woff") format("woff");font-weight:300;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-400-normal.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-500-normal.woff") format("woff");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-600-normal.woff") format("woff");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-700-normal.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-800-normal.woff") format("woff");font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-900-normal.woff") format("woff");font-weight:900;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-ext-100-normal.woff") format("woff");font-weight:100;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-ext-200-normal.woff") format("woff");font-weight:200;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-ext-300-normal.woff") format("woff");font-weight:300;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-ext-400-normal.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-ext-500-normal.woff") format("woff");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-ext-600-normal.woff") format("woff");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-ext-700-normal.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-ext-800-normal.woff") format("woff");font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Onest";src:url("fonts/onest-latin-ext-900-normal.woff") format("woff");font-weight:900;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-200-normal.woff") format("woff");font-weight:200;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-300-normal.woff") format("woff");font-weight:300;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-400-normal.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-500-normal.woff") format("woff");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-600-normal.woff") format("woff");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-700-normal.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-800-normal.woff") format("woff");font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-ext-200-normal.woff") format("woff");font-weight:200;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-ext-300-normal.woff") format("woff");font-weight:300;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-ext-400-normal.woff") format("woff");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-ext-500-normal.woff") format("woff");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-ext-600-normal.woff") format("woff");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-ext-700-normal.woff") format("woff");font-weight:700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage-grotesque-latin-ext-800-normal.woff") format("woff");font-weight:800;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+</style>
 <style>
 
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--h:48px;--k:#000;--w:#F5F5F7;--ink:#1D1D1F;--m:#86868B;--bl:#2A3CFF;--y:#FFD60A;--c:#FF4B2B;--ln:rgba(255,255,255,.16);--d:"Bricolage Grotesque","Onest","Trebuchet MS",system-ui,sans-serif;--b:"Figtree","Onest",system-ui,-apple-system,"Segoe UI",sans-serif}
@@ -688,6 +766,26 @@ body.mock-on #szt,body.mock-on #szk,body.mock-on #szb,body.mock-on #szl,body.moc
 <style id="ui-polish">.page.on.lt{min-height:calc(100vh - var(--h))}@media(max-width:600px){.subnav{-webkit-mask-image:linear-gradient(to right,#000 88%,transparent);mask-image:linear-gradient(to right,#000 88%,transparent);padding-right:24px}.subnav a{min-height:44px;display:inline-flex;align-items:center}}</style>
 <style id="header-phone">@media(max-width:440px){header .in{gap:6px}header .logo{font-size:1.02rem;white-space:nowrap;flex:0 0 auto}header .glang{flex:0 0 auto}header .glang button{padding:5px 7px;font-size:.72rem}header .hbtn,header .szth,header .szacc{width:38px;height:38px;flex:0 0 auto}}@media(max-width:380px){header .in{gap:4px}header .glang button{padding:4px 5px;font-size:.66rem}header .hbtn,header .szth,header .szacc{width:34px;height:34px}}</style>
 <style id="menu-groups">.menu-panel .mrow{display:flex;align-items:center;gap:6px}.menu-panel .mrow>a{flex:1;min-width:0}.menu-panel .mexp{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:transparent;display:grid;place-items:center;cursor:pointer;color:inherit;transition:background .25s,border-color .25s}.menu-panel .mexp:hover,.menu-panel .mexp.on{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28)}.menu-panel .mexp i{width:8px;height:8px;border-right:2px solid rgba(255,255,255,.75);border-bottom:2px solid rgba(255,255,255,.75);transform:translateY(-2px) rotate(45deg);transition:transform .4s var(--ease)}.menu-panel .mexp.on i{transform:translateY(2px) rotate(225deg)}.menu-panel .msub{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s var(--ease);margin:0 0 6px 20px;border-left:1px solid rgba(255,255,255,.1)}.menu-panel .msub.open{grid-template-rows:1fr}.menu-panel .msub>div{overflow:hidden;min-height:0;display:flex;flex-direction:column;gap:2px;padding:4px 0 4px 10px}.menu-panel .msl{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;color:rgba(255,255,255,.66);font:600 .92rem var(--b);text-decoration:none;opacity:0;transform:translateX(-10px);transition:opacity .3s,transform .4s var(--ease),background .25s,color .25s}.menu-panel .msub.open .msl{opacity:1;transform:none;transition-delay:calc(var(--i,0)*45ms + 90ms),calc(var(--i,0)*45ms + 90ms),0s,0s}.menu-panel .msl::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.28);flex:0 0 auto;transition:background .25s,transform .3s var(--ease)}.menu-panel .msl:hover{background:rgba(255,255,255,.06);color:#fff;transform:translateX(3px)}.menu-panel .msl:hover::before{background:var(--y);transform:scale(1.5)}.menu-panel .msl[aria-current="page"]{background:rgba(42,60,255,.24);color:#fff}.menu-panel .msl[aria-current="page"]::before{background:var(--y)}@media (prefers-reduced-motion:reduce){.menu-panel .msub,.menu-panel .msl,.menu-panel .mexp i{transition:none!important}}</style>
+<script>
+/* поиск: русская раскладка (ызуфлня → speakyz), ё = е, опечатки в 1–2 символа */
+window.szHit=(function(){
+  var RU="йцукенгшщзхъфывапролджэячсмитьбю", EN="qwertyuiop[]asdfghjkl;'zxcvbnm,.";
+  function lay(s){var o="";for(var i=0;i<s.length;i++){var c=s.charAt(i),k=RU.indexOf(c);o+=k>=0?EN.charAt(k):c}return o}
+  function norm(s){return String(s||"").toLowerCase().replace(/ё/g,"е").replace(/[^a-z0-9\u0400-\u04ff ]+/g," ")}
+  function lev(a,b){var m=a.length,n=b.length,p=[],i,j;for(j=0;j<=n;j++)p[j]=j;for(i=1;i<=m;i++){var c=[i];for(j=1;j<=n;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a.charAt(i-1)===b.charAt(j-1)?0:1))}p=c}return p[n]}
+  function hit(text,q){
+    var t=norm(text); if(t.indexOf(q)>-1) return true;
+    var md=q.length>=7?2:(q.length>=4?1:0); if(!md) return false;
+    return t.split(" ").some(function(w){if(!w)return false;if(w.indexOf(q)>-1)return true;return Math.abs(w.length-q.length)<=md&&lev(w.slice(0,q.length+md),q)<=md});
+  }
+  return function(text,query){
+    var q=norm(query).trim(); if(!q) return true;
+    if(hit(text,q)) return true;
+    var qe=norm(lay(String(query))).trim();
+    return !!qe&&qe!==q&&hit(text,qe);
+  };
+})();
+</script>
 </head>
 <body>
 <div id="szl" aria-hidden="true"><div class="szlc"><div class="szlg"></div><div class="szlt">Speakyz</div><div class="szlb"><b></b></div></div></div>
@@ -696,7 +794,7 @@ body.mock-on #szt,body.mock-on #szk,body.mock-on #szb,body.mock-on #szl,body.moc
 <a class="logo" href="#home">Speakyz</a>
 <span style="flex:1"></span>
 <div class="glang" id="glang" role="group" aria-label="Site language"><button type="button" data-g="ru" aria-pressed="true">RU</button><button type="button" data-g="uz">UZ</button><button type="button" data-g="en">EN</button></div>
-<button type="button" class="szth" id="szTheme" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"/></svg></button>
+<button type="button" class="szth" id="szTheme" aria-label="Dark theme" aria-pressed="false"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
 <button type="button" class="szth szacc" id="szAcc" aria-label="Account"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.9-3.6 3.8-5.4 7.2-5.4s6.3 1.8 7.2 5.4"/></svg><b></b></button>
 <a class="btn y hcta" href="https://t.me/speakyz_lern_english_bot">Free lesson</a>
 </div></header>
@@ -1495,7 +1593,7 @@ function paneData(b){var x=X[L];
   sv.onclick=function(){refresh();st.textContent="✓ "+x.saved+" "+tm()};
   ex.onclick=function(){try{var bl=new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="speakyz-profile.json";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){}};
   im.onclick=function(){fi.click()};
-  fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f||f.size>50000){st.textContent=x.impBad;return}var r=new FileReader();r.onload=function(){try{var n=sanitize(JSON.parse(r.result));if(!n)throw 0;S=n;refresh();build();TAB=4;build();$("#pfPane").appendChild(el("p","pfhint","✓ "+X[L].impOk))}catch(e){st.textContent=x.impBad}};r.onerror=function(){st.textContent=x.impBad};r.readAsText(f)};
+  fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f||f.size>50000||f.type.indexOf("image/")!==0){st.textContent=x.impBad;return}var r=new FileReader();r.onload=function(){try{var n=sanitize(JSON.parse(r.result));if(!n)throw 0;S=n;refresh();build();TAB=4;build();$("#pfPane").appendChild(el("p","pfhint","✓ "+X[L].impOk))}catch(e){st.textContent=x.impBad}};r.onerror=function(){st.textContent=x.impBad};r.readAsText(f)};
   cl.onclick=function(){if(!confirm(x.clrQ))return;S={gaps:[],ints:[],sts:[],dl:[],cur:{}};clearTimeout(PT);LASTJ=null;S.ts=Date.now();try{localStorage.removeItem(KEY)}catch(e){}TAB=0;build();push()}}
 function build(){
   var d=P[L],x=X[L],b=$("#mpBox");b.textContent="";
@@ -1694,7 +1792,7 @@ function UV(d){var li=LI[L],ux=UX[L],box=$('#uvTable');box.innerHTML='';
   var sv=h('button','uvf','\u2605 '+xt.saved+' ('+FAV.length+')');sv.type='button';sv.setAttribute('aria-pressed',FS);sv.onclick=function(){FS=!FS;UV(d)};
   bar.appendChild(chips);bar.appendChild(q);bar.appendChild(sel);bar.appendChild(sv);box.appendChild(bar);
   var lg=h('div','uvlg');lg.appendChild(h('span','uvk1','✓ '+ux.ok+' · '+CHECKED));lg.appendChild(h('span','uvk0','≈ '+ux.gd));box.appendChild(lg);
-  var n=0;ORD.forEach(function(c){var rows=ROWS.filter(function(r){return r.c===c&&(FD==='all'||r.f.indexOf(FD)>-1)&&(!FQ||(r.u+' '+r.city).toLowerCase().indexOf(FQ.toLowerCase())>-1)&&(!FB||(parseFloat(r.ug)&&parseFloat(r.ug)<=parseFloat(FB)))&&(!FS||FAV.indexOf(r.u)>-1)});if(!rows.length)return;n+=rows.length;
+  var n=0;ORD.forEach(function(c){var rows=ROWS.filter(function(r){return r.c===c&&(FD==='all'||r.f.indexOf(FD)>-1)&&(!FQ||window.szHit(r.u+' '+r.city,FQ))&&(!FB||(parseFloat(r.ug)&&parseFloat(r.ug)<=parseFloat(FB)))&&(!FS||FAV.indexOf(r.u)>-1)});if(!rows.length)return;n+=rows.length;
     var g=h('section','uvg'),hd=h('h2','uvgh',CN[c][li]);hd.appendChild(h('em','',rows.length));g.appendChild(hd);var gr=h('div','uvgr');
     rows.forEach(function(r){var k=h('article','tc uvc'),top=h('div','uvtop'),nm=h('div','uvnm');nm.appendChild(h('h3','',r.u));nm.appendChild(h('p','',r.city));top.appendChild(nm);var fv=h('button','uvf',FAV.indexOf(r.u)>-1?'\u2605':'\u2606');fv.type='button';fv.title=XT[L].star;fv.setAttribute('aria-label',XT[L].star+': '+r.u);fv.style.cssText='padding:2px 9px;margin-right:6px';fv.onclick=function(){var i=FAV.indexOf(r.u);if(i>-1)FAV.splice(i,1);else FAV.push(r.u);FVS();UV(d)};top.appendChild(fv);var bd=h('div','uvbd');bd.appendChild(h('b','',r.ug));bd.appendChild(h('small','','IELTS'));top.appendChild(bd);k.appendChild(top);
       var tg=h('div','uvtg');r.f.forEach(function(f){tg.appendChild(h('span','dr dr-'+f,DR[f][li]))});k.appendChild(tg);
@@ -1907,7 +2005,7 @@ function toast(s){to.textContent=s;to.classList.add('on');clearTimeout(tt);tt=se
 var K=d.createElement('div');K.id='szk';K.setAttribute('role','dialog');K.setAttribute('aria-modal','true');K.innerHTML='<div class="bd"></div><div class="c"><input type="text" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="szkl"><ul id="szkl" role="listbox"></ul><p></p></div>';d.body.appendChild(K);
 var inp=$('input',K),ul=$('ul',K),hint=$('p',K),items=[],sel=0,last=null;
 function build(){var t=T[lg()];items=PG.map(function(id,i){return{l:lbl(id)||id,k:'#'+id,c:COL[i%3]}});items.push({l:t[2],k:(window.szTg?szTg('bot'):'https://t.me/speakyz_lern_english_bot'),c:COL[1],x:1},{l:t[3],k:'share',c:COL[2]})}
-function draw(){var q=inp.value.trim().toLowerCase(),t=T[lg()],list=items.filter(function(i){return!q||i.l.toLowerCase().indexOf(q)>-1});ul.innerHTML='';list.forEach(function(it,i){var li=d.createElement('li');li.setAttribute('role','option');li.setAttribute('aria-selected',i===sel);li.style.setProperty('--k0',it.c);li.innerHTML='<i></i><span></span>'+(it.x?'<em>↗</em>':'');li.firstChild.nextSibling.textContent=it.l;li.onclick=function(){go(it)};li.onmouseenter=function(){sel=i;$$('li',ul).forEach(function(n,j){n.setAttribute('aria-selected',j===i)})};ul.appendChild(li)});if(!list.length){ul.innerHTML='<li aria-selected="false" style="cursor:default;opacity:.6">'+t[1]+'</li>'}K._l=list}
+function draw(){var q=inp.value.trim().toLowerCase(),t=T[lg()],list=items.filter(function(i){return!q||window.szHit(i.l,q)});ul.innerHTML='';list.forEach(function(it,i){var li=d.createElement('li');li.setAttribute('role','option');li.setAttribute('aria-selected',i===sel);li.style.setProperty('--k0',it.c);li.innerHTML='<i></i><span></span>'+(it.x?'<em>↗</em>':'');li.firstChild.nextSibling.textContent=it.l;li.onclick=function(){go(it)};li.onmouseenter=function(){sel=i;$$('li',ul).forEach(function(n,j){n.setAttribute('aria-selected',j===i)})};ul.appendChild(li)});if(!list.length){ul.innerHTML='<li aria-selected="false" style="cursor:default;opacity:.6">'+t[1]+'</li>'}K._l=list}
 function open(){if(K.classList.contains('on'))return;var t=T[lg()];last=d.activeElement;build();sel=0;inp.value='';inp.placeholder=t[0];inp.setAttribute('aria-label',t[0]);hint.textContent=t[5];draw();K.classList.add('on');setTimeout(function(){inp.focus()},30)}
 function close(){K.classList.remove('on');if(last&&last.focus)last.focus()}
 function go(it){close();if(it.k==='share'){var u=location.href.split('#')[0];if(navigator.share){navigator.share({title:base,url:u}).catch(function(){})}else if(navigator.clipboard){navigator.clipboard.writeText(u).then(function(){toast(T[lg()][4])})}}else if(it.x){window.open(it.k,'_blank','noopener')}else{location.hash=it.k}}
@@ -2180,7 +2278,7 @@ var pend=null;
 function token(){if(!S)return Promise.resolve(null);if(S.exp-Date.now()>120000)return Promise.resolve(S.idt);if(pend)return pend;
  pend=refresh(S).then(function(s){return s.idt}).catch(function(e){if(DEAD.indexOf(e.code)>=0){signedOut();return null}return S&&S.exp>Date.now()?S.idt:null}).then(function(v){pend=null;return v});return pend}
 function dropAccRows(){try{var a=JSON.parse(localStorage.getItem("sz_progress")||"[]");var b=a.filter(function(r){return !r.acc});if(b.length!==a.length)localStorage.setItem("sz_progress",JSON.stringify(b))}catch(e){}}
-function signedOut(){VER=null;save(null);dropAccRows();try{window.dispatchEvent(new Event("szprogress"))}catch(e){}emit()}
+function signedOut(){VER=null;save(null);dropAccRows();["sz_progress","sz_streak","sz_wd","sz_hw","sz_uni_fav","sz_arena_set","sz_level","sz_sync_meta","sz_sess_at","sz_tk"].forEach(function(k){try{localStorage.removeItem(k)}catch(e){}});["sz_progress","sz_streak","sz_wd","sz_hw","sz_uni_fav","sz_arena_set","sz_level","sz_sync_meta","sz_sess_at","sz_tk"].forEach(function(k){try{sessionStorage.removeItem(k)}catch(e){}});try{window.dispatchEvent(new Event("szprogress"))}catch(e){}emit()}
 function startSession(j){save({rt:j.refreshToken,idt:j.idToken,exp:Date.now()+(Number(j.expiresIn)||3600)*1000,uid:j.localId,email:j.email||""});VER=null;emit();checkVerified();return S}
 function apiU(p){return (window.SZ_API||"")+p}
 function sgCheck(mail){return fetch(apiU("/api/signup-check"),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:mail})}).then(function(r){return r.status===409?"email_taken":r.status===429?"ip_limit":""}).catch(function(){return""})}
@@ -2290,11 +2388,11 @@ function openAuth(view,pre){var w=modal(),m=w.m,dir="f";m.classList.add("szau");
   var lr=el("div","szlnks");f.appendChild(lr);function sw(label,to){var b=el("button","szlnk",label);b.type="button";b.onclick=function(){dir="f";student(to,em.value)};lr.appendChild(b)}
   if(v==="login"){sw(t.forgot,"reset");sw(t.noAcc,"signup")}else if(v==="signup")sw(t.haveAcc,"login");
   function bad(msg){st.className="cbst er";st.textContent=msg;shake(f)}
-  function gBtn(){if(v==="reset")return;cfg().then(function(){if(!GID)return;var w=el("div","szgw");w.appendChild(el("p","szor",{ru:"или",uz:"yoki",en:"or"}[lg()]||"or"));var box=el("div","szgb");w.appendChild(box);f.appendChild(w);
+  function gBtn(){if(v==="reset")return;cfg().then(function(){if(!GID){var gb0=el("button","szgfb");gb0.type="button";gb0.disabled=true;gb0.textContent={ru:"Войти через Google",uz:"Google orqali kirish",en:"Continue with Google"}[lg()]||"Continue with Google";f.appendChild(gb0);return;}var w=el("div","szgw");w.appendChild(el("p","szor",{ru:"или",uz:"yoki",en:"or"}[lg()]||"or"));var box=el("div","szgb");w.appendChild(box);f.appendChild(w);
    function init(){try{google.accounts.id.initialize({client_id:GID,callback:function(r){busy(go,true);idt("signInWithIdp",{postBody:"id_token="+encodeURIComponent(r.credential)+"&providerId=google.com",requestUri:location.origin,returnIdpCredential:true,returnSecureToken:true}).then(function(j){startSession(j);lsSet("sz_role","s");try{window.szTrack&&szTrack("signup_complete","google")}catch(e){}claim().then(function(c){if(c){return killAccount().then(function(){busy(go,false);bad(c==="ip_limit"?t.eIp:t.eUsed)})}done(t.wel,j.email||"",function(){closeM();afterLogin()},1000)})}).catch(function(er){busy(go,false);bad(errText(er))})}});google.accounts.id.renderButton(box,{theme:"outline",size:"large",shape:"pill",text:"continue_with",width:Math.min(300,Math.max(220,(f.clientWidth||280)))})}catch(e){}}
    if(window.google&&google.accounts)init();else{var sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;sc.onload=init;document.head.appendChild(sc)}}).catch(function(){})}
-  gBtn();
-  function aBtn(){if(v==="reset")return;cfg().then(function(){if(!AID)return;
+  gBtn();if(v!=="reset"){var lgp=el("p","szlegal");var la1=el("a","","Privacy policy");la1.href="#privacy";var la2=el("a","","Terms of service");la2.href="#privacy";lgp.appendChild(la1);lgp.appendChild(document.createTextNode(" · "));lgp.appendChild(la2);s.appendChild(lgp)}
+  function aBtn(){if(v==="reset")return;cfg().then(function(){return;
    var lab={ru:"Продолжить с Apple",uz:"Apple bilan davom etish",en:"Continue with Apple"}[lg()]||"Continue with Apple";
    var w=el("div","szaw");if(!GID)w.appendChild(el("p","szor",{ru:"или",uz:"yoki",en:"or"}[lg()]||"or"));
    var ab=el("button","szapl");ab.type="button";ab.disabled=true;
@@ -2320,7 +2418,7 @@ function openAuth(view,pre){var w=modal(),m=w.m,dir="f";m.classList.add("szau");
    if(!MAIL.test(mail)){bad(t.eEmail);em.focus();return}
    if(v==="reset"){busy(go,true);idt("sendOobCode",{requestType:"PASSWORD_RESET",email:mail},{"X-Firebase-Locale":lg()}).then(function(){return 1},function(er){if(er.code==="EMAIL_NOT_FOUND")return 1;throw er}).then(function(){busy(go,false);st.className="cbst ok";st.textContent=t.rstOk}).catch(function(er){busy(go,false);bad(errText(er))});return}
    if(!pw.value){bad(t.eBad);pw.focus();return}
-   if(v==="signup"){if(pw.value.length<8){bad(t.eShort);pw.focus();return}if(!cb.checked){bad(t.needC);return}}
+   if(v==="signup"){if(pw.value.trim().length<8){bad(t.eShort);pw.focus();return}if(!cb.checked){bad(t.needC);return}}
    busy(go,true);
    (v==="signup"?sgCheck(mail):Promise.resolve("")).then(function(blk){if(blk){busy(go,false);bad(blk==="ip_limit"?t.eIp:t.eUsed);return}
    return idt(v==="signup"?"signUp":"signInWithPassword",{email:mail,password:pw.value,returnSecureToken:true}).then(function(j){startSession(j);lsSet("sz_role","s");
@@ -3279,7 +3377,7 @@ en:{t:"Day streak",d:"d",one:"day in a row",many:"days in a row",start:"Start yo
  first:"Day one of your streak! Come back tomorrow.",keep:"Great, your streak is growing. Don't skip a day.",best:"Best streak",ms:{3:"3 days: a habit is forming!",7:"A full week in a row! Keep going.",14:"Two weeks without a miss!",30:"A month in a row! This is a lifestyle now.",50:"50 days! You are on track for your goal.",100:"100 days! Incredible."},tip:"Practise every day to keep your streak"}};
 function lg(){try{var v=localStorage.getItem("sz_lang");if(X[v])return v}catch(e){}return"ru"}
 function T(){return X[lg()]}
-function dk(t){var d=t?new Date(t):new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function dk(t){var d=t?new Date(t):new Date();return d.getUTCFullYear()+"-"+("0"+(d.getUTCMonth()+1)).slice(-2)+"-"+("0"+d.getUTCDate()).slice(-2)}
 function num(k){var p=k.split("-");return Math.round(Date.UTC(+p[0],+p[1]-1,+p[2])/D)}
 function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.days)return s}catch(e){}return{days:[],best:0,shown:""}}
 function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
@@ -3877,6 +3975,23 @@ div:has(> h3[data-sl="free"]){background:#000!important;color:#fff!important;bor
 div:has(> h3[data-sl="free"]) a.btn{background:#FFD60A!important;color:#000!important}
 /* кнопка скачивания записи: по центру, заметная */
 a.btn.dl{background:#FFD60A!important;color:#000!important;display:flex!important;width:max-content;margin:14px auto 0}
+</style>
+
+<style id="loginhalo">
+/* вход: стиль как halo — тёмный экран, большие кнопки-капсулы, юридические ссылки внизу */
+.szgw,.szgb{width:100%}
+.szgfb,.szgb iframe{width:100%}
+.szgfb{height:52px;border-radius:99px;border:0;background:#fff;color:#111;font-weight:700;font-size:1rem;margin:10px 0 0;cursor:not-allowed;opacity:.9}
+.szlegal{text-align:center;font-size:.8rem;color:#8E8E93;margin:18px 0 0}
+.szlegal a{color:#8E8E93;text-decoration:none;padding:0 6px}
+.szlegal a:hover{color:#fff}
+/* окно входа: тёмное, как на образце */
+.szau,html[data-theme=dark] .szau{background:#000!important;color:#fff!important;border-color:#1C1C1E!important}
+.szau h3,.szau label,.szau .szfoot{color:#fff!important}
+.szau p,.szau small{color:#A1A1A6!important}
+.szau input{background:#16161B!important;color:#fff!important;border-color:#2C2C30!important}
+.szau .szgfb{background:#fff!important;color:#111!important}
+.cbo button.qo,.szau button.qo{color:#fff!important;border-color:rgba(255,255,255,.35)!important}
 </style>
 </body>
 </html>
