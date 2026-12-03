@@ -123,6 +123,9 @@ def main():
     html = html.replace('src="config.js"', f'src="{base_path}/config.js"')
     html = html.replace('src="voice.js', f'src="{base_path}/voice.js')
     html = html.replace('href="manifest.webmanifest"', f'href="{base_path}/manifest.webmanifest"')
+    # относительные пути из src/ ломаются на вложенных адресах (/arena/, /test/): делаем их абсолютными от корня сайта
+    html = html.replace('url("fonts/', f'url("{base_path}/fonts/')
+    html = html.replace('src="icon-192.png"', f'src="{base_path}/icon-192.png"')
 
     # исходный JSON-LD (организация, сайт, товары) сохраняем, только подменяем адрес сайта
     m = re.search(r'<script type="application/ld\+json">([\s\S]*?)</script>', html)
@@ -159,6 +162,11 @@ def main():
 
     for name in ("config.js", "voice.js", "topics.js", "practice.js", "examiner.js"):
         copy_required(name)
+    # шрифты: без этой папки @font-face указывал на несуществующие файлы и страница падала на системные шрифты
+    if (SRC / "fonts").is_dir():
+        shutil.copytree(SRC / "fonts", DIST / "fonts")
+    else:
+        sys.exit("Нет папки src/fonts: без шрифтов сайт будет выглядеть по-разному")
     for name in ("og.png", "manifest.webmanifest", "icon-192.png", "icon-512.png", "CNAME"):
         if (SRC / name).is_file():
             shutil.copy(SRC / name, DIST / name)

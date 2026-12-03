@@ -1,0 +1,159 @@
+WORKER:
+
+ALLOWED_ORIGIN
+https://ayubik.github.io,https://speakyz.uz,https://www.speakyz.uz
+Variable
+
+
+FALLBACK_MODELS
+gemini-3.1-flash-lite,gemini-3.8-flash,gemini-3.6-flash
+Secret
+
+
+FIREBASE_SERVICE_ACCOUNT
+Value encrypted
+Variable
+
+
+FIREBASE_WEB_API_KEY
+ВСТАВЬТЕ_КЛЮЧ_В_CLOUDFLARE
+Secret
+
+
+GEMINI_API_KEY
+Value encrypted
+Variable
+
+
+MODEl
+gemini-3.5-flash-lite
+Secret
+
+
+TEACHER_KEYS
+Value encrypted
+ new in cf worker only:
+PROMO_CODES="NEW, SPEAKYZ, OZODBEK"
+
+PROMO_ONCE="993"
+
+GOOGLE_CLIENT_ID="ВАШ_ID.apps.googleusercontent.com"
+
+GITHUB repo:
+CLOUDFLARE_ACCOUNT_ID
+Secret
+
+CLOUDFLARE_API_TOKEN
+SEcret
+
+SITE_URL
+speakyz.uz
+
+
+# ---- лимиты ИИ (необязательно; значения по умолчанию в worker/worker.js, окно 3 часа) ----
+CHAT_FREE_LIMIT
+30
+Variable: запросов в чат для учеников с аккаунтом за окно. По умолчанию 30.
+
+CHAT_GUEST_LIMIT
+12
+Variable: запросов в чат для гостей (без входа, по IP) за окно. 0 отключает гостевой чат. По умолчанию 12.
+
+TTS_FREE_LIMIT
+120
+Variable: озвучка для учеников за окно. По умолчанию 120.
+
+TTS_GUEST_LIMIT
+30
+Variable: озвучка для гостей за окно. По умолчанию 30.
+
+STT_FREE_LIMIT
+60
+Variable: распознавание речи (экзаменатор) для учеников за окно. Гостям не выдаётся. По умолчанию 60.
+
+
+# ---- остальные переменные Worker (раунд 26: все, что читает worker/worker.js) ----
+MODEL
+gemini-3.8-flash
+Variable: основная модель Gemini для чата и разбора. Необязательно.
+
+FALLBACK_MODELS
+(список моделей через запятую)
+Variable: запасные модели Gemini, если основная недоступна. Необязательно.
+
+TTS_MODEL
+gemini-3.8-flash-tts
+Variable: модель озвучки Gemini. Необязательно.
+
+TTS_VOICE
+Kore
+Variable: голос озвучки. Необязательно.
+
+GOOGLE_CLIENT_ID
+xxxxxxxx.apps.googleusercontent.com
+Variable: Client ID Google-входа. Без него кнопка Google не работает. Необязательно.
+
+APPLE_CLIENT_ID
+(Services ID из Apple Developer)
+Variable: включает кнопку «Войти через Apple». Необязательно.
+
+APPLE_REDIRECT_URI
+https://<project_id>.firebaseapp.com/__/auth/handler
+Variable: адрес возврата для входа Apple. Необязательно.
+
+ADMINS
+(имена преподавателей через запятую)
+Variable: кто выдаёт коды и видит список учеников. Имена берутся из TEACHER_KEYS. Необязательно.
+
+BOT_KEY
+(длинная случайная строка)
+Secret: пароль Telegram-бота для выдачи книг. Тот же ключ записывается в настройки бота. Необязательно.
+
+TG_BOT_TOKEN
+(токен бота от BotFather)
+Secret: токен бота для заявок в Telegram. Необязательно.
+
+TG_LEADS_CHAT
+(id чата или канала)
+Secret: куда отправлять заявки с сайта. Необязательно.
+
+STATS_KEY
+(длинная случайная строка)
+Secret: ключ для закрытой статистики. Необязательно.
+
+PROMO_CODES
+NEW, SPEAKYZ
+Secret: многоразовые промокоды (срок 31 день) или JSON {"КОД":31}. Необязательно.
+
+PROMO_ONCE
+(коды одноразовые, через запятую)
+Secret: одноразовые промокоды (каждый код работает один раз). Необязательно.
+
+SUB_CODES
+books:КОД1,personal:КОД2
+Secret: коды подписки в виде «тариф:код». Необязательно.
+
+SUB_ENFORCE
+on
+Variable: off отключает квоты ИИ и проверку подписки для ИИ. Книги при off по-прежнему требуют подписку или ключ преподавателя. По умолчанию проверка включена.
+
+REQUIRE_VERIFIED
+1
+Variable: 1 требует подтверждённую почту для входа. 0 отключает требование. По умолчанию 1.
+
+MAX_SIGNUPS_PER_IP
+10
+Variable: сколько регистраций с одного IP в сутки. По умолчанию 10.
+
+IP_SALT
+(длинная случайная строка)
+Secret: соль для хеширования IP в квотах и журнале. Рекомендуется задать сразу. Если изменить соль, гостевые счётчики начнутся заново.
+
+BOOKS
+(привязка R2-бакета)
+Не переменная, а привязка (binding) R2-бакета с книгами в настройках Worker. Имя binding: BOOKS.
+
+# Эти переменные читает не Worker, а инструменты деплоя (Cloudflare, сборка сайта). Worker их не использует.
+SITE_URL
+https://speakyz.uz
+Variable: адрес сайта для сборки (sitemap, robots). Не читается Worker.
