@@ -1105,9 +1105,9 @@ function renderAi(){
 function rrect(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function drawShare(cv){
  const rep=lastRep;if(!rep)return Promise.resolve();const R=rep.R,d=T[L];
- const ld=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('800 100px "Bricolage Grotesque"'),document.fonts.load('600 40px "Figtree"')]).catch(()=>{}):Promise.resolve();
+ const ld=(document.fonts&&document.fonts.load)?Promise.all([document.fonts.load('800 100px "Onest"'),document.fonts.load('600 40px "Figtree"')]).catch(()=>{}):Promise.resolve();
  return ld.then(()=>{
-  const c=cv.getContext('2d'),W=1080,H=1350,DF='"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif',BF='"Figtree",system-ui,sans-serif';
+  const c=cv.getContext('2d'),W=1080,H=1350,DF='"Onest","Trebuchet MS",system-ui,sans-serif',BF='"Figtree",system-ui,sans-serif';
   c.clearRect(0,0,W,H);c.fillStyle='#2A3CFF';c.fillRect(0,0,W,H);
   c.fillStyle='#FF4B2B';c.beginPath();c.arc(W-60,170,210,0,7);c.fill();
   c.fillStyle='#fff';c.textBaseline='alphabetic';c.font='800 54px '+DF;c.fillText(d.card,70,130);c.fillStyle='#FFD60A';c.fillRect(70,158,150,8);
@@ -1158,18 +1158,18 @@ async function transcribeMissing(s){
    const b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=rej;fr.readAsDataURL(wav)});
    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),30000);let r;
    try{r=await fetch((window.SZ_API||'')+'/api/transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mime:'audio/wav',audio:b64}),signal:ac.signal})}finally{clearTimeout(tm)}
-   if(!r.ok){let e='';try{e=(await r.json()).error||''}catch(x){}s.sttErr=r.status===402?'limit':(e||('http'+r.status));return}
+   if(!r.ok){let e='';try{e=(await r.json()).error||''}catch(x){}s.sttErr=r.status===402?(e==='sub_required'?'sub_required':'limit'):(e||('http'+r.status));return}
    const d=await r.json();const t=String(d&&d.text||'').replace(/[’‘]/g,"'").replace(/\s+/g,' ').trim();
    if(t){a.text=t;a.tokens=tok(t);a.words=a.tokens.length;a.viaServer=true}}catch(e){s.sttErr=s.sttErr||'net'}};
  const worker=async()=>{while(idx<list.length&&s.sttErr!=='limit'){await one(list[idx++])}};
  await Promise.all([worker(),worker(),worker()]);
  return list.length}
 const WT={ru:'Расшифровываю ваши ответы…',uz:'Javoblaringiz matnga oʻgirilmoqda…',en:'Transcribing your answers…'};
-const WE={limit:{ru:'Бесплатные расшифровки голоса закончились. Они вернутся через 3 часа или откроются с подпиской.',uz:'Bepul ovoz matnga oʻgirish tugadi. 3 soatdan keyin qaytadi yoki obuna bilan ochiladi.',en:'Free voice transcriptions are used up. They return in 3 hours or unlock with a subscription.'},other:{ru:'Не удалось расшифровать ответы. Проверьте интернет и попробуйте ещё раз.',uz:'Javoblarni oʻgirib boʻlmadi. Internetni tekshirib, qayta urinib koʻring.',en:'Could not transcribe your answers. Check your connection and try again.'}};
+const WE={sub_required:{ru:'Распознавание голоса доступно после входа в аккаунт. Ответы можно разобрать и без записи в тексте.',uz:'Ovozni matnga oʻgirish akkauntga kirgandan keyin ishlaydi. Javoblarni matn bilan ham tahlil qilish mumkin.',en:'Voice transcription works after you sign in. You can still review your answers as text.'},limit:{ru:'Бесплатные расшифровки голоса закончились. Они вернутся через 3 часа или откроются с подпиской.',uz:'Bepul ovoz matnga oʻgirish tugadi. 3 soatdan keyin qaytadi yoki obuna bilan ochiladi.',en:'Free voice transcriptions are used up. They return in 3 hours or unlock with a subscription.'},other:{ru:'Не удалось расшифровать ответы. Проверьте интернет и попробуйте ещё раз.',uz:'Javoblarni oʻgirib boʻlmadi. Internetni tekshirib, qayta urinib koʻring.',en:'Could not transcribe your answers. Check your connection and try again.'}};
 let lastRep=null;
 async function showReport(s){
  if(lastRep)resetReportSilent();
- if(s.answers.some(a=>!a.warm&&a.blob&&(!a.text||(a.tokens||[]).length<3))){U.arLobby.hidden=true;U.arReport.hidden=false;U.arReport.textContent='';U.arReport.appendChild(el('p','note',WT[L]));window.scrollTo(0,0);await transcribeMissing(s);if(s.sttErr&&s.answers.every(a=>a.warm||!a.text||(a.tokens||[]).length<3)){U.arReport.textContent='';U.arReport.appendChild(el('p','note',(WE[s.sttErr==='limit'?'limit':'other'])[L]));const rb=el('button','btn y',({ru:'Попробовать ещё раз',uz:'Qayta urinish',en:'Try again'})[L]);rb.type='button';rb.onclick=()=>{showReport(s)};U.arReport.appendChild(rb);return}}
+ if(s.answers.some(a=>!a.warm&&a.blob&&(!a.text||(a.tokens||[]).length<3))){U.arLobby.hidden=true;U.arReport.hidden=false;U.arReport.textContent='';U.arReport.appendChild(el('p','note',WT[L]));window.scrollTo(0,0);await transcribeMissing(s);if(s.sttErr&&s.answers.every(a=>a.warm||!a.text||(a.tokens||[]).length<3)){U.arReport.textContent='';U.arReport.appendChild(el('p','note',(WE[WE[s.sttErr]?s.sttErr:'other'])[L]));const rb=el('button','btn y',({ru:'Попробовать ещё раз',uz:'Qayta urinish',en:'Try again'})[L]);rb.type='button';rb.onclick=()=>{showReport(s)};U.arReport.appendChild(rb);return}}
  const R=analyze(s);const hl=histList();R.prev=hl.length?hl[hl.length-1]:null;lastRep={s,R,ai:null,aiState:'wait'};
  saveHist(R,s);logProgress(R);
  U.arLobby.hidden=true;U.arReport.hidden=false;renderReport();window.scrollTo(0,0);
