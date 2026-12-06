@@ -1,0 +1,28 @@
+{
+  "name": "speakyz-site",
+  "version": "34.0.0",
+  "private": true,
+  "description": "Speakyz: сайт, Cloudflare Worker и тесты. Сборка: npm run build",
+  "scripts": {
+    "build": "python3 scripts/build.py",
+    "build:staging": "SZ_ENV=staging SITE_URL=https://staging.example.test python3 scripts/build.py",
+    "check:syntax": "node --check worker/worker.js && node --check src/config.js && node --check src/practice.js && node --check src/examiner.js && node --check src/topics.js && node --check src/voice.js && node --check src/sw.js && node --check src/listening_batch1.js",
+    "check:html": "python3 tests/html-check.py",
+    "test:unit": "node --test tests/cors.test.mjs",
+    "test:cors": "node --test tests/cors.test.mjs",
+    "test:i18n": "python3 tests/i18n-check.py",
+    "test:security": "python3 tests/security-check.py",
+    "test:html": "python3 tests/html-check.py",
+    "test:visual": "node tests/visual-check.mjs",
+    "test:e2e": "node tests/browser-smoke.mjs",
+    "test:a11y": "node tests/browser-smoke.mjs",
+    "test:mobile": "node tests/browser-smoke.mjs",
+    "qa:visual": "node tests/visual-check.mjs",
+    "test": "npm run check:syntax && npm run test:unit && npm run test:i18n && npm run test:html && npm run test:security && npm run test:mic",
+    "full-check": "node scripts/full-check.mjs",
+    "test:mic": "python3 tests/mic-flow-check.py"
+  },
+  "devDependencies": {
+    "playwright": "^1.47.0"
+  }
+}
