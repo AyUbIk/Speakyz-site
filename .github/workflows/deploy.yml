@@ -1,8 +1,12 @@
 name: Deploy to GitHub Pages
 
+# Проверки запускаются на каждом PR и push. Деплой — только после зелёных проверок (job needs).
+# Чтобы проверки реально блокировали merge: в Settings → Branches включите "Require status checks" для main
+# и отметьте job "checks".
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -15,16 +19,40 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  checks:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dev dependencies
+        run: npm install --no-audit --no-fund
+      - name: Syntax, unit, i18n, HTML, security
+        run: npm test
+      - name: Full check (staging build, security on dist)
+        run: npm run full-check
+
+  build:
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
       - uses: actions/configure-pages@v5
         id: pages
-      - name: Build
+      - name: Build production
+        # SZ_WORKER_URL задаётся в Settings → Variables (не в коде). Без него сборка упадёт — это намеренно.
         run: python3 scripts/build.py
         env:
+          SZ_ENV: production
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          SZ_WORKER_URL: ${{ vars.SZ_WORKER_URL }}
+      - name: Security check on production build
+        run: python3 tests/security-check.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
