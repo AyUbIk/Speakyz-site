@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Не используется сборкой: scripts/build.py генерирует dist/sitemap.xml заново
+     со всеми страницами из словаря PAGES и перезаписывает его при каждой сборке.
+     Правьте PAGES в scripts/build.py, а не этот файл. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://speakyz.uz/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
 </urlset>

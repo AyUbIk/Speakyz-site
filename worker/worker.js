@@ -733,9 +733,12 @@ function json(data, status = 200, extra = {}) {
 function allowedOrigins(env) {
   return String(env.ALLOWED_ORIGIN || "").split(",").map((s) => s.trim().replace(/\/+$/, "")).filter(Boolean);
 }
+/* Закрыто по умолчанию: запрос с заголовком Origin (браузер) разрешён только если его адрес перечислен в ALLOWED_ORIGIN.
+   Пустой ALLOWED_ORIGIN раньше означал «пускать всех» и выдавал «*» — это исправлено. Запросы без Origin (серверные вызовы) не затрагиваются. */
 function originAllowed(origin, env) {
+  if (!origin) return true;
   const list = allowedOrigins(env);
-  if (!origin || !list.length) return true;
+  if (!list.length) return false;
   return list.includes(origin.replace(/\/+$/, ""));
 }
 function corsHeaders(origin, env) {
@@ -745,7 +748,7 @@ function corsHeaders(origin, env) {
     "Access-Control-Allow-Headers": "Content-Type, Authorization, X-Teacher, X-Teacher-Key, X-Stats-Key",
     "Access-Control-Max-Age": "86400",
   };
-  if (origin && originAllowed(origin, env)) h["Access-Control-Allow-Origin"] = allowedOrigins(env).length ? origin : "*";
+  if (origin && originAllowed(origin, env)) h["Access-Control-Allow-Origin"] = origin;
   return h;
 }
 

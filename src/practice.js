@@ -23,7 +23,7 @@ ru:{
  pTabs:[["speaking","Генератор тем Speaking","Part 1, 2 и 3 с записью голоса"],["writing","Генератор тем Writing","Task 1 и Task 2 с таймером и счётчиком слов"]],
  part:"Часть",newTopic:"Новая тема",hints:"Идеи и лексика",ideas:"Идеи",vocab:"Полезные слова и фразы",
  prep:"Подготовка",talk:"Говорите",rec:"Идёт запись",rStart:"Начать с таймером и записью",rStop:"Остановить",
- listen:"Прослушайте себя",dl:"Скачать запись",noMic:"Микрофон недоступен или запрещён в браузере. Можно просто говорить вслух по таймеру.",
+ listen:"Прослушайте себя",dl:"Скачать запись",askMic:"Разрешите доступ к микрофону в появившемся окне…",micDen:"Доступ к микрофону запрещён. Разрешите его в настройках браузера или нажмите «Запустить таймер без записи».",micNone:"Микрофон не найден. Говорите вслух по таймеру без записи.",micBusy:"Микрофон занят другим приложением или вкладкой. Закройте его и нажмите «Повторить запрос микрофона».",micHttps:"Микрофон работает только по https. Откройте сайт по защищённой ссылке или нажмите «Запустить таймер без записи».",talkNoRec:"Говорите вслух. Таймер идёт без записи",timerOnly:"Запустить таймер без записи",retryMic:"Повторить запрос микрофона",timerDone:"Время вышло. Можно говорить дальше или начать заново.",noMic:"Микрофон недоступен или запрещён в браузере. Можно просто говорить вслух по таймеру.",
  sTx:"Что вы сказали (подставляется автоматически, если браузер умеет распознавать речь; можно поправить)",
  aiFb:"Разбор от ИИ",aiBusy:"ИИ проверяет...",aiShort:"Нужно хотя бы 20 слов.",aiShortW:"Нужно хотя бы 50 слов.",aiFail:"ИИ-проверка пока недоступна. Покажите работу преподавателю или попробуйте позже.",
  wType1:"Task 1 · 20 мин · от 150 слов",wType2:"Task 2 · 40 мин · от 250 слов",words:"слов",task:"Задание",wStart:"Запустить таймер",wDone:"Время вышло. Можно получить разбор.",
@@ -47,7 +47,7 @@ uz:{
  pTabs:[["speaking","Speaking mavzulari generatori","1, 2, 3-qism, ovoz yozish bilan"],["writing","Writing mavzulari generatori","Task 1 va Task 2, taymer va soʻz hisoblagich bilan"]],
  part:"Qism",newTopic:"Yangi mavzu",hints:"Gʻoyalar va lugʻat",ideas:"Gʻoyalar",vocab:"Foydali soʻz va iboralar",
  prep:"Tayyorgarlik",talk:"Gapiring",rec:"Yozilmoqda",rStart:"Taymer va yozuv bilan boshlash",rStop:"Toʻxtatish",
- listen:"Oʻzingizni eshiting",dl:"Yozuvni yuklab olish",noMic:"Mikrofon mavjud emas yoki brauzerda taqiqlangan. Taymer bilan ovoz chiqarib gapirishingiz mumkin.",
+ listen:"Oʻzingizni eshiting",dl:"Yozuvni yuklab olish",askMic:"Ochilgan oynada mikrofonga ruxsat bering…",micDen:"Mikrofonga ruxsat berilmagan. Brauzer sozlamalarida ruxsat bering yoki «Yozuvsiz taymerni ishga tushirish» tugmasini bosing.",micNone:"Mikrofon topilmadi. Yozuvsiz taymer bilan ovoz chiqarib gapiring.",micBusy:"Mikrofon boshqa ilova yoki oynada band. Uni yopib, «Mikrofon so‘rovini takrorlash» tugmasini bosing.",micHttps:"Mikrofon faqat https orqali ishlaydi. Saytni xavfsiz havola orqali oching yoki «Yozuvsiz taymerni ishga tushirish» tugmasini bosing.",talkNoRec:"Ovoz chiqarib gapiring. Taymer yozuvsiz ishlamoqda",timerOnly:"Yozuvsiz taymerni ishga tushirish",retryMic:"Mikrofon so‘rovini takrorlash",timerDone:"Vaqt tugadi. Davom etishingiz yoki qaytadan boshlashingiz mumkin.",noMic:"Mikrofon mavjud emas yoki brauzerda taqiqlangan. Taymer bilan ovoz chiqarib gapirishingiz mumkin.",
  sTx:"Nima dedingiz (brauzer nutqni taniy olsa, avtomatik toʻldiriladi; tuzatishingiz mumkin)",
  aiFb:"Sunʼiy intellekt tahlili",aiBusy:"Tekshirilmoqda...",aiShort:"Kamida 20 soʻz kerak.",aiShortW:"Kamida 50 soʻz kerak.",aiFail:"Sunʼiy intellekt tekshiruvi hozircha mavjud emas. Ishni oʻqituvchiga koʻrsating yoki keyinroq urinib koʻring.",
  wType1:"Task 1 · 20 daq · kamida 150 soʻz",wType2:"Task 2 · 40 daq · kamida 250 soʻz",words:"soʻz",task:"Topshiriq",wStart:"Taymerni yoqish",wDone:"Vaqt tugadi. Tahlil olishingiz mumkin.",
@@ -71,7 +71,7 @@ en:{
  pTabs:[["speaking","Speaking topic generator","Parts 1, 2 and 3 with voice recording"],["writing","Writing topic generator","Task 1 and Task 2 with a timer and word counter"]],
  part:"Part",newTopic:"New topic",hints:"Ideas and vocabulary",ideas:"Ideas",vocab:"Useful words and phrases",
  prep:"Preparation",talk:"Speak",rec:"Recording",rStart:"Start with timer and recording",rStop:"Stop",
- listen:"Listen to yourself",dl:"Download recording",noMic:"The microphone is unavailable or blocked in your browser. You can still speak out loud against the timer.",
+ listen:"Listen to yourself",dl:"Download recording",askMic:"Allow microphone access in the browser prompt…",micDen:"Microphone access is blocked. Allow it in browser settings or press “Start timer without recording”.",micNone:"No microphone found. Speak out loud with the timer, without recording.",micBusy:"The microphone is in use by another app or tab. Close it and press “Retry microphone access”.",micHttps:"The microphone only works over https. Open the site via a secure link or press “Start timer without recording”.",talkNoRec:"Speak out loud. The timer runs without recording",timerOnly:"Start timer without recording",retryMic:"Retry microphone access",timerDone:"Time is up. You can keep talking or start again.",noMic:"The microphone is unavailable or blocked in your browser. You can still speak out loud against the timer.",
  sTx:"What you said (filled in automatically if your browser can recognise speech; you can edit it)",
  aiFb:"AI feedback",aiBusy:"AI is checking...",aiShort:"Write at least 20 words.",aiShortW:"Write at least 50 words.",aiFail:"AI feedback is not available yet. Show your work to a teacher or try later.",
  wType1:"Task 1 · 20 min · 150+ words",wType2:"Task 2 · 40 min · 250+ words",words:"words",task:"Task",wStart:"Start timer",wDone:"Time is up. You can get feedback now.",
@@ -999,7 +999,8 @@ function Recorder(){
     abort:function(){active=false;if(rc){try{rc.abort()}catch(x){}rc=null}if(mr&&mr.state!=='inactive'){mr.onstop=null;try{mr.stop()}catch(x){}}if(stream)stream.getTracks().forEach(function(t){t.stop()})}
   }}
 var curRec=null;
-function killRec(){if(curRec){curRec.abort();curRec=null}}
+var spTalkTok=0;
+function killRec(){spTalkTok++;if(curRec){curRec.abort();curRec=null}}
 
 /* ================= MOCK TESTS (Reading / Listening) ================= */
 var mTab='reading',mBox=$('#mBox'),mReadIdx=0,mLisIdx=0;
@@ -1169,7 +1170,7 @@ function speakingGen(){
   var rec=Recorder(),running=false;
   function finishRec(){
     if(!running)return;running=false;stopT();stop.hidden=true;go.hidden=false;go.disabled=false;lab.textContent=d.part+' '+spPart;
-    if(!rec.ok()||!curRec){st.textContent=d.noMic;return}
+    if(!curRec){timerOnly=false;st.textContent=d.timerDone;return}
     rec.stop(function(blob,text){curRec=null;st.textContent='';res.hidden=false;res.textContent='';
       if(blob&&blob.size){var box=el('div','pass');box.appendChild(el('h3','',d.listen));var au=el('audio');au.controls=true;au.src=URL.createObjectURL(blob);box.appendChild(au);
         var a=el('a','btn dl',d.dl);a.href=au.src;a.download='speakyz-speaking.'+((blob.type||'').indexOf('mp4')>=0?'m4a':'webm');a.style.cssText='color:#1D1D1F;margin-left:12px';box.appendChild(a);res.appendChild(box);setTimeout(function(){au.focus()},50)}
@@ -1179,11 +1180,32 @@ function speakingGen(){
         fb.disabled=true;out.hidden=false;out.textContent=d.aiBusy;
         post({mode:'speaking',lang:L,messages:[{role:'user',content:'Question (Part '+spPart+'): '+(item.q.join?item.q.join(' '):item.q)+'\n\nTranscript of the answer:\n'+ta.value}]},function(e,r){fb.disabled=false;showCheck(out,e,r,d)})};
       res.scrollIntoView({behavior:'smooth',block:'nearest'})})}
+  var alt=null,timerOnly=false;
+  function micCode(e){var n=e&&e.name;if(n==='NotFoundError'||n==='OverconstrainedError')return'none';if(n==='NotReadableError'||n==='TrackStartError'||n==='AbortError')return'busy';if(window.isSecureContext===false)return'https';return'denied'}
+  function micText(c){return c==='none'?d.micNone:c==='busy'?d.micBusy:c==='https'?d.micHttps:d.micDen}
+  function clearAlt(){if(alt&&alt.parentNode)alt.parentNode.removeChild(alt);alt=null}
+  function idleUI(){running=false;go.hidden=false;go.disabled=false;stop.hidden=true;lab.textContent=d.part+' '+spPart}
+  function offerFallback(c){
+    clearAlt();st.textContent=micText(c);
+    alt=el('div','mt');
+    if((c==='busy'||c==='denied')&&rec.ok()){var rb=el('button','btn y',d.retryMic);rb.type='button';rb.onclick=function(){clearAlt();st.textContent='';running=true;go.hidden=true;talkPhase()};alt.appendChild(rb)}
+    var tb=el('button','btn g',d.timerOnly);tb.type='button';tb.style.color='#1D1D1F';tb.onclick=function(){clearAlt();st.textContent='';startTimerOnly()};alt.appendChild(tb);
+    bar.appendChild(alt);
+  }
+  function startTimerOnly(){timerOnly=true;running=true;go.hidden=true;stop.hidden=false;lab.textContent=d.talkNoRec;countdown(spPart===2?120:total,tm,finishRec)}
+  /* запись начинается только после разрешения микрофона; таймер идёт только тогда же */
   function talkPhase(){
-    lab.textContent=d.rec;stop.hidden=false;
-    if(rec.ok()){curRec=rec;rec.start(function(err){if(err){curRec=null;st.textContent=d.noMic}})}else st.textContent=d.noMic;
-    countdown(spPart===2?120:total,tm,finishRec)}
-  go.onclick=function(){running=true;res.hidden=true;res.textContent='';st.textContent='';go.hidden=true;
+    clearAlt();stopT();var tok=++spTalkTok;
+    running=true;go.hidden=true;stop.hidden=true;
+    if(!rec.ok()){idleUI();offerFallback('none');return}
+    lab.textContent=d.askMic;
+    rec.start(function(err){
+      if(tok!==spTalkTok){if(!err)rec.abort();return}
+      if(err){idleUI();offerFallback(micCode(err));return}
+      timerOnly=false;curRec=rec;st.textContent='';lab.textContent=d.rec;stop.hidden=false;
+      countdown(spPart===2?120:total,tm,finishRec)});
+  }
+  go.onclick=function(){clearAlt();running=true;res.hidden=true;res.textContent='';st.textContent='';go.hidden=true;timerOnly=false;
     if(spPart===2){lab.textContent=d.prep;stop.hidden=false;countdown(60,tm,talkPhase)}else talkPhase()};
   stop.onclick=function(){if(lab.textContent===d.prep){stopT();talkPhase();return}finishRec()};
   if(!rec.ok())st.textContent=d.noMic}

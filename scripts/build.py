@@ -110,11 +110,52 @@ def copy_required(name):
     shutil.copy(f, DIST / name)
 
 
+PLACEHOLDER = "ВАШ-АККАУНТ"
+
+
+def build_env():
+    """SZ_ENV=production (по умолчанию) или staging. Staging помечается в config.js и на странице."""
+    env = os.environ.get("SZ_ENV", "production").strip().lower() or "production"
+    if env not in ("production", "staging"):
+        sys.exit(f"SZ_ENV должен быть production или staging, получено: {env!r}")
+    return env
+
+
+def write_config(env, worker_url):
+    """Собирает dist/config.js: подставляет Worker URL из SZ_WORKER_URL и ставит метку окружения.
+    В production нерабочий адрес (шаблон) — ошибка сборки, сайт не публикуется."""
+    text = (SRC / "config.js").read_text(encoding="utf-8")
+    if worker_url:
+        if not re.match(r"^https://[a-z0-9.-]+$", worker_url):
+            sys.exit(f"SZ_WORKER_URL должен быть https-адресом без слэша: {worker_url!r}")
+        line = re.compile(r'window\.SZ_API\s*=\s*"[^"]*";')
+        text, n = line.subn(lambda m: f'window.SZ_API = "{worker_url}";', text, count=1)
+        if n != 1:
+            sys.exit("В src/config.js не найдена строка window.SZ_API = \"...\"; для подстановки URL")
+    m = re.search(r'window\.SZ_API\s*=\s*"([^"]*)"', text)
+    api_value = m.group(1) if m else ""
+    if PLACEHOLDER in api_value or not api_value:
+        if env == "production":
+            sys.exit("ОШИБКА СБОРКИ: в config.js остался шаблонный адрес Worker (ВАШ-АККАУНТ). "
+                     "Задайте SZ_WORKER_URL=https://<ваш-worker>.workers.dev или впишите адрес в src/config.js. "
+                     "Сайт с нерабочим API не публикуется.")
+        print("Предупреждение: staging собран с шаблонным адресом Worker", file=sys.stderr)
+    text = f'window.SZ_ENV = "{env}";\n' + text
+    (DIST / "config.js").write_text(text, encoding="utf-8")
+
+
 def main():
+    env = build_env()
     site = os.environ.get("SITE_URL", "").strip().rstrip("/")
     if not site:
+        if env == "production":
+            sys.exit("ОШИБКА СБОРКИ: SITE_URL не задан. Для production адрес сайта обязателен, "
+                     "иначе canonical и sitemap укажут на localhost.")
         site = "http://localhost:8000"
-        print("SITE_URL не задан, использую", site, file=sys.stderr)
+        print("staging: SITE_URL не задан, использую", site, file=sys.stderr)
+    if "localhost" in site or "127.0.0.1" in site:
+        if env == "production":
+            sys.exit(f"ОШИБКА СБОРКИ: SITE_URL указывает на localhost ({site}) для production.")
     base_path = urlparse(site).path.rstrip("/")
 
     html = (SRC / "index.html").read_text(encoding="utf-8")
@@ -160,8 +201,9 @@ def main():
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: {site}/sitemap.xml\n", encoding="utf-8")
     (DIST / ".nojekyll").write_text("", encoding="utf-8")
 
-    for name in ("config.js", "voice.js", "topics.js", "practice.js", "examiner.js"):
+    for name in ("voice.js", "topics.js", "practice.js", "examiner.js"):
         copy_required(name)
+    write_config(env, os.environ.get("SZ_WORKER_URL", "").strip().rstrip("/"))
     # шрифты: без этой папки @font-face указывал на несуществующие файлы и страница падала на системные шрифты
     if (SRC / "fonts").is_dir():
         shutil.copytree(SRC / "fonts", DIST / "fonts")
@@ -180,7 +222,7 @@ def main():
         (DIST / "admin").mkdir(exist_ok=True)
         shutil.copy(SRC / "admin.html", DIST / "admin" / "index.html")
 
-    print(f"Готово: {len(PAGES)} страниц, адрес сайта {site}")
+    print(f"Готово: {len(PAGES)} страниц, окружение {env}, адрес сайта {site}")
 
 
 if __name__ == "__main__":

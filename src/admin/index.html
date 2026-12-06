@@ -260,7 +260,7 @@ function fmtDate(v){
   if(isNaN(d.getTime())) return "—";
   return d.toLocaleString("ru-RU",{day:"2-digit",month:"2-digit",year:"2-digit",hour:"2-digit",minute:"2-digit"});
 }
-function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 
 function call(what, body){
   if(adminExpired()){ adminClear(); location.reload(); return Promise.reject(new Error("session_expired")); }
@@ -346,7 +346,7 @@ function renderLeads(){
       "<td class='msg'>"+esc(l.message)+"</td>"+
       "<td></td>"+
       "<td></td>"+
-      "<td><button class='gh sm' data-del='"+l.id+"'>Удалить</button></td>";
+      "<td><button class='gh sm' data-del='"+esc(l.id)+"'>Удалить</button></td>";
     var statusTd=tr.children[5];
     var sel=document.createElement("select");sel.className="st";
     ["new","contacted","trial","won","lost"].forEach(function(s){
@@ -504,7 +504,7 @@ function renderPayments(){
       "<td><span class='pill "+(p.active?"active":"inactive")+"'>"+(p.active?"Активна":"Истекла")+"</span></td>"+
       "<td>"+fmtDate(p.until)+"</td>"+
       "<td>"+(p.refBy?"да":"—")+"</td>"+
-      "<td><button class='gh sm' data-rev='"+p.uid+"'>Отозвать</button></td>";
+      "<td><button class='gh sm' data-rev='"+esc(p.uid)+"'>Отозвать</button></td>";
     body.appendChild(tr);
   });
   Array.prototype.forEach.call(body.querySelectorAll("[data-rev]"), function(btn){

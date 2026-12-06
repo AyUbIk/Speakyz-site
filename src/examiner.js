@@ -32,7 +32,7 @@ ru:{
  p:'Полный Speaking-тест голосом. Экзаменатор задаёт вопросы вслух, вы отвечаете в микрофон, как на настоящем экзамене. В конце вы получаете разбор речи: темп, паузы, слова-заполнители, словарь, грамматический диапазон и записи своих ответов.',
  capMic:'Микрофон',capSr:'Расшифровка речи',capTts:'Голос экзаменатора',ok:'работает',no:'недоступно',unk:'проверим',
  inapp:'Похоже, сайт открыт внутри приложения (Telegram, Instagram и т. п.). Голосовой ввод там часто не работает. Откройте страницу в Chrome или Safari.',
- mic1:'Проверить микрофон',mic2:'Скажите вслух: «Hello, my name is…»',micOk:'Микрофон слышно',micDen:'Доступ к микрофону запрещён. Разрешите его в настройках браузера или отвечайте текстом.',micNone:'Микрофон не найден. Можно отвечать текстом.',srHeard:'Браузер услышал',srNone:'Расшифровка речи не работает в этом браузере. Темп и паузы всё равно измерим по звуку, но разбор слов будет недоступен. Для полного разбора откройте страницу в Chrome.',micStop:'Остановить',
+ mic1:'Проверить микрофон',mic2:'Скажите вслух: «Hello, my name is…»',micOk:'Микрофон слышно',micDen:'Доступ к микрофону запрещён. Разрешите его в настройках браузера или отвечайте текстом.',micNone:'Микрофон не найден. Можно отвечать текстом.',micBusy:'Микрофон занят другим приложением или вкладкой. Закройте его и нажмите кнопку микрофона ещё раз или отвечайте текстом.',micHttps:'Микрофон работает только на защищённом соединении (https). Откройте сайт по https или отвечайте текстом.',srHeard:'Браузер услышал',srNone:'Расшифровка речи не работает в этом браузере. Темп и паузы всё равно измерим по звуку, но разбор слов будет недоступен. Для полного разбора откройте страницу в Chrome.',micStop:'Остановить',
  fmtH:'Формат теста',
  modes:[['full','Полный тест','около 12 минут, три части'],['quick','Быстрый тест','около 7 минут, три части'],['p1','Только Part 1','вопросы о себе, около 3 минут'],['p2','Только Part 2','карточка и монолог, около 4 минут'],['p3','Только Part 3','обсуждение, около 3 минут'],['talk','Свободный разговор','любая тема, как с живым собеседником, без оценки']],
  setH:'Настройки',voice:'Голос экзаменатора',speed:'Скорость речи экзаменатора',speeds:['Медленнее','Обычная','Быстрее'],auto:'Автопереход после паузы',autoOff:'выключен',autoSec:'{n} с',subs:'Показывать текст вопроса',ai:'ИИ: уточняющие вопросы и вердикт',testV:'Проверить голос',noVoice:'Английский голос не найден, экзаменатор будет без звука, вопросы появятся текстом.',
@@ -84,7 +84,7 @@ uz:{
  p:'Ovoz bilan toʻliq Speaking testi. Imtihonchi savollarni ovoz chiqarib beradi, siz mikrofonga javob berasiz, xuddi haqiqiy imtihondagidek. Oxirida nutq tahlili: tezlik, pauzalar, toʻldiruvchi soʻzlar, lugʻat, grammatik doira va javoblaringiz yozuvi.',
  capMic:'Mikrofon',capSr:'Nutqni matnga oʻgirish',capTts:'Imtihonchi ovozi',ok:'ishlaydi',no:'mavjud emas',unk:'tekshiramiz',
  inapp:'Sayt ilova ichida (Telegram, Instagram va hokazo) ochilganga oʻxshaydi. Bunday joyda ovozli kiritish koʻpincha ishlamaydi. Sahifani Chrome yoki Safari da oching.',
- mic1:'Mikrofonni tekshirish',mic2:'Ovoz chiqarib ayting: «Hello, my name is…»',micOk:'Mikrofon eshitilyapti',micDen:'Mikrofonga ruxsat berilmagan. Brauzer sozlamalarida ruxsat bering yoki matn bilan javob bering.',micNone:'Mikrofon topilmadi. Matn bilan javob berish mumkin.',srHeard:'Brauzer eshitdi',srNone:'Bu brauzerda nutqni matnga oʻgirish ishlamaydi. Tezlik va pauzalarni baribir ovoz boʻyicha oʻlchaymiz, lekin soʻzlar tahlili boʻlmaydi. Toʻliq tahlil uchun sahifani Chrome da oching.',micStop:'Toʻxtatish',
+ mic1:'Mikrofonni tekshirish',mic2:'Ovoz chiqarib ayting: «Hello, my name is…»',micOk:'Mikrofon eshitilyapti',micDen:'Mikrofonga ruxsat berilmagan. Brauzer sozlamalarida ruxsat bering yoki matn bilan javob bering.',micNone:'Mikrofon topilmadi. Matn bilan javob berish mumkin.',micBusy:'Mikrofon boshqa ilova yoki oynada band. Uni yopib, qayta urinib koʻring yoki matn bilan javob bering.',micHttps:'Mikrofon faqat xavfsiz ulanishda (https) ishlaydi. Saytni https orqali oching yoki matn bilan javob bering.',srHeard:'Brauzer eshitdi',srNone:'Bu brauzerda nutqni matnga oʻgirish ishlamaydi. Tezlik va pauzalarni baribir ovoz boʻyicha oʻlchaymiz, lekin soʻzlar tahlili boʻlmaydi. Toʻliq tahlil uchun sahifani Chrome da oching.',micStop:'Toʻxtatish',
  fmtH:'Test formati',
  modes:[['full','Toʻliq test','taxminan 12 daqiqa, uch qism'],['quick','Tezkor test','taxminan 7 daqiqa, uch qism'],['p1','Faqat Part 1','oʻzingiz haqingizda, taxminan 3 daqiqa'],['p2','Faqat Part 2','karta va monolog, taxminan 4 daqiqa'],['p3','Faqat Part 3','muhokama, taxminan 3 daqiqa'],['talk','Erkin suhbat','istalgan mavzu, tirik suhbatdosh kabi, baholashsiz']],
  setH:'Sozlamalar',voice:'Imtihonchi ovozi',speed:'Imtihonchi nutq tezligi',speeds:['Sekinroq','Oddiy','Tezroq'],auto:'Pauzadan keyin avtomatik oʻtish',autoOff:'oʻchiq',autoSec:'{n} s',subs:'Savol matnini koʻrsatish',ai:'AI: aniqlovchi savollar va xulosa',testV:'Ovozni tekshirish',noVoice:'Ingliz ovozi topilmadi, imtihonchi ovozsiz boʻladi, savollar matn bilan chiqadi.',
@@ -136,7 +136,7 @@ en:{
  p:'A full Speaking test by voice. The examiner asks the questions out loud, you answer into the microphone, just like the real exam. At the end you get a speech analysis: pace, pauses, filler words, vocabulary, grammar range and a recording of each answer.',
  capMic:'Microphone',capSr:'Speech to text',capTts:'Examiner voice',ok:'works',no:'unavailable',unk:'we will check',
  inapp:'It looks like the site is open inside an app (Telegram, Instagram and so on). Voice input often does not work there. Open the page in Chrome or Safari.',
- mic1:'Check microphone',mic2:'Say out loud: “Hello, my name is…”',micOk:'The microphone hears you',micDen:'Microphone access is blocked. Allow it in your browser settings or answer by typing.',micNone:'No microphone found. You can answer by typing.',srHeard:'The browser heard',srNone:'Speech to text does not work in this browser. We will still measure pace and pauses from sound, but the word analysis will be unavailable. For the full analysis open the page in Chrome.',micStop:'Stop',
+ mic1:'Check microphone',mic2:'Say out loud: “Hello, my name is…”',micOk:'The microphone hears you',micDen:'Microphone access is blocked. Allow it in your browser settings or answer by typing.',micNone:'No microphone found. You can answer by typing.',micBusy:'The microphone is in use by another app or tab. Close it and try again, or answer by typing.',micHttps:'The microphone only works on a secure connection (https). Open the site over https or answer by typing.',srHeard:'The browser heard',srNone:'Speech to text does not work in this browser. We will still measure pace and pauses from sound, but the word analysis will be unavailable. For the full analysis open the page in Chrome.',micStop:'Stop',
  fmtH:'Test format',
  modes:[['full','Full test','about 12 minutes, three parts'],['quick','Quick test','about 7 minutes, three parts'],['p1','Part 1 only','questions about you, about 3 minutes'],['p2','Part 2 only','cue card and a monologue, about 4 minutes'],['p3','Part 3 only','discussion, about 3 minutes'],['talk','Free talk','any topic, like a real conversation, no scoring']],
  setH:'Settings',voice:'Examiner voice',speed:'Examiner speaking speed',speeds:['Slower','Normal','Faster'],auto:'Move on after a pause',autoOff:'off',autoSec:'{n} s',subs:'Show the question text',ai:'AI: follow-up questions and verdict',testV:'Test voice',noVoice:'No English voice found. The examiner will be silent and questions will appear as text.',
@@ -320,14 +320,16 @@ function unlockAudio(){if(window.szUnlock)szUnlock();try{}catch(e){}
 /* ---------- microphone and level analysis ---------- */
 async function ensureMic(){
  if(ST.stream&&ST.stream.active&&ST.an)return true;
- if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ST.caps.mic=false;ST.micErr='none';return false}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ST.caps.mic=false;ST.micErr=(window.isSecureContext===false)?'https':'none';return false}
  try{
   ST.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
   const AC=window.AudioContext||window.webkitAudioContext;
   if(AC){ST.actx=ST.actx||new AC();try{await ST.actx.resume()}catch(e){}
    ST.srcNode=ST.actx.createMediaStreamSource(ST.stream);ST.an=ST.actx.createAnalyser();ST.an.fftSize=1024;ST.an.smoothingTimeConstant=0;ST.srcNode.connect(ST.an);ST.buf=new Uint8Array(ST.an.fftSize)}
   ST.caps.mic=true;ST.micErr='';return true}
- catch(e){ST.caps.mic=false;ST.micErr=e&&e.name==='NotFoundError'?'none':'denied';return false}}
+ catch(e){ST.caps.mic=false;const n=e&&e.name;ST.micErr=(n==='NotFoundError'||n==='OverconstrainedError')?'none':(n==='NotReadableError'||n==='TrackStartError'||n==='AbortError')?'busy':'denied';return false}}
+/* текст для кода ошибки микрофона; каждый код имеет своё сообщение */
+function micMsg(d){const c=ST.micErr;return c==='none'?d.micNone:c==='busy'?d.micBusy:c==='https'?d.micHttps:d.micDen}
 function releaseMic(){
  try{ST.srcNode&&ST.srcNode.disconnect()}catch(e){}
  ST.srcNode=null;ST.an=null;ST.buf=null;
@@ -741,7 +743,7 @@ async function startTest(){
  const s=newSession(ST.set.mode);s.mode2=micOk&&SRC?'voice':micOk?'mic':'text';
  ST.sess=s;ST.starting=false;btn.disabled=false;btn.textContent=T[L].start;
  prepareRoom(s);openRoom();
- if(!micOk)notice(ST.micErr==='none'?T[L].micNone:T[L].micDen);
+ if(!micOk)notice(micMsg(T[L]));
  else if(!SRC)notice(T[L].srNone);
  try{await runSteps(s)}catch(e){console.error(e)}
  await endSession(s)}
@@ -846,7 +848,7 @@ async function micCheck(){
  if(ST.meterOn){stopMeter();return}
  U.alMic.disabled=true;U.alMicMsg.textContent='…';
  unlockAudio();const ok=await ensureMic();U.alMic.disabled=false;updCaps();
- if(!ok){U.alMicMsg.textContent=ST.micErr==='none'?d.micNone:d.micDen;return}
+ if(!ok){U.alMicMsg.textContent=micMsg(d);return}
  ST.meterOn=true;U.alMic.textContent=d.micStop;U.alMicMsg.textContent=d.micOk+'. '+d.mic2;startLoop();
  if(SRC){try{const r=new SRC();r.lang='en-GB';r.interimResults=true;r.continuous=false;
    r.onresult=e=>{const h=Array.prototype.map.call(e.results,x=>x[0].transcript).join(' ').trim();if(h&&ST.meterOn){ST.caps.sr=true;updCaps();U.alMicMsg.textContent=d.srHeard+': “'+h+'”'}};

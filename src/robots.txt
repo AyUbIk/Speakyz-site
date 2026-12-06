@@ -1,3 +1,6 @@
+# Этот файл не используется сборкой: scripts/build.py генерирует dist/robots.txt
+# заново (Disallow: /admin/) и перезаписывает его при каждой сборке. Правьте
+# список страниц в scripts/build.py, а не здесь.
 User-agent: *
 Allow: /
 Disallow: /codes.html
