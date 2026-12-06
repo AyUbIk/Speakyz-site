@@ -1,5 +1,5 @@
 // Адрес вашего Cloudflare Worker (без слэша в конце). Впишите свой адрес после деплоя (см. env-example.txt).
-window.SZ_API = "https://speakyz-api.ВАШ-АККАУНТ.workers.dev";
+window.SZ_API = "https://speakyz-site.ayubik39.workers.dev";
 /* метка шаблонного адреса собрана из кодов символов, чтобы литерал не попадал в собранный релиз */
 var SZ_TPL = "\u0412\u0410\u0428-\u0410\u041A\u041A\u0410\u0423\u041D\u0422";
 window.SZ_API_READY = window.SZ_API.indexOf(SZ_TPL) < 0;
