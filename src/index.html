@@ -17,7 +17,7 @@ document.addEventListener("submit",function(e){var f=e.target;if(!f||f.tagName!=
 </script>
 
 <script src="config.js"></script>
-<script src="voice.js?v=3"></script>
+<script src="voice.js?v=4"></script>
 <title>Speakyz — курсы английского и подготовка к IELTS онлайн в Узбекистане</title>
 <meta name="description" content="Speakyz (Спикизис): разговорные клубы, подготовка к IELTS и индивидуальные уроки английского онлайн в Узбекистане. Первый урок Speaking бесплатный.">
 <link rel="canonical" href="https://speakyz.uz/">
@@ -4273,7 +4273,7 @@ var $=function(q,r){return(r||document).querySelector(q)},$$=function(q,r){retur
 function lg(){try{var v=localStorage.getItem("sz_lang");if(v==="uz"||v==="en"||v==="ru")return v}catch(e){}return"ru"}
 function k(){return{ru:0,uz:1,en:2}[lg()]}
 function set(e,t){if(e&&e.textContent!==t)e.textContent=t}
-function theme(){var b=$("#szTheme");if(b&&!$(".thfx",b)){var f=document.createElement("span");f.className="thfx";f.setAttribute("aria-hidden","true");f.innerHTML='<i class="cl"></i><i class="cl cl2"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i>';b.appendChild(f)}}
+function theme(){var b=$("#szTheme");if(b&&!$(".thfx",b)){var f=document.createElement("span");f.className="thfx";f.setAttribute("aria-hidden","true");f.innerHTML='<i class="rg"></i><i class="cld c2"></i><i class="cld c1"></i><i class="st s1"></i><i class="st s2"></i><i class="st s3"></i><i class="sk k1"></i><i class="sk k2"></i><i class="orb"><u></u><u></u><u></u></i>';b.appendChild(f)}}
 document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest("#szTheme");if(b){var r=b.getBoundingClientRect(),h=document.documentElement.style;h.setProperty("--tx",r.left+r.width/2+"px");h.setProperty("--ty",r.top+r.height/2+"px")}},true);
 function faq(){var box=$("#fqBox");if(!box)return;var seen={};$$("#fqBox details>summary").forEach(function(x){seen[x.textContent.trim()]=1});
  $$("#shop details,#contact details").forEach(function(d){var p=d.parentElement,sm=d.querySelector("summary"),t=sm?sm.textContent.trim():"";if(seen[t]){d.hidden=true}else{seen[t]=1;box.appendChild(d)}
@@ -4310,16 +4310,32 @@ function stats(){var box=$("#pgChartBox");if(!box)return;var a=[];try{a=JSON.par
 function streak(){var o=$(".stkov");if(!o||$(".stkbox",o))return;var box=document.createElement("div");box.className="stkbox";while(o.firstChild)box.appendChild(o.firstChild);o.appendChild(box);
  var num=$(".num",box),wk=$(".wk",box);if(!num||!wk)return;var n=parseInt(num.getAttribute("data-n")||num.textContent,10)||0;setTimeout(function(){var n=parseInt(num.textContent,10)||0,g=[3,7,14,30,50,100,365].filter(function(v){return v>n})[0]||n+100;
   var bar=document.createElement("div");bar.className="stkbar";bar.innerHTML="<b style='width:"+Math.max(4,Math.round(n/g*100))+"%'></b>";var p=document.createElement("p");p.className="stkgoal";p.textContent=[ "Следующая цель: "+g+" дн.","Keyingi maqsad: "+g+" kun","Next goal: "+g+" days"][k()];box.insertBefore(bar,wk);box.insertBefore(p,wk)},900)}
-/* «рация»: сигнал после голоса ИИ */
-var ac,bt;function ai(){return/^#(arena|teacher)/.test(location.hash)}
-function beep(){clearTimeout(bt);bt=setTimeout(function(){if(!ai())return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();var t=ac.currentTime;[[1250,0,.07],[850,.09,.09]].forEach(function(f){var o=ac.createOscillator(),g=ac.createGain();o.type="square";o.frequency.value=f[0];g.gain.setValueAtTime(.045,t+f[1]);g.gain.exponentialRampToValueAtTime(.001,t+f[1]+f[2]);o.connect(g);g.connect(ac.destination);o.start(t+f[1]);o.stop(t+f[1]+f[2])})}catch(e){}},550)}
-var pl=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){var m=this;if(ai()&&!(m.src||"").startsWith("blob:rec")){clearTimeout(bt);if(!m.__b){m.__b=1;m.addEventListener("ended",function(){if(m.duration>.6)beep()})}}return pl.apply(this,arguments)};
-if(window.speechSynthesis){var sp=speechSynthesis.speak.bind(speechSynthesis);speechSynthesis.speak=function(u){clearTimeout(bt);if((u.text||"").trim().length>2)u.addEventListener("end",beep);return sp(u)}}
 var busy=0;function run(){busy=0;[theme,faq,sched,variants,stats,streak].forEach(function(f){try{f()}catch(e){console.warn(e)}})}
 function later(){if(!busy){busy=1;setTimeout(run,120)}}
 new MutationObserver(later).observe(document.body,{childList:true,subtree:true});
 document.addEventListener("click",function(){setTimeout(run,150)});addEventListener("hashchange",later);addEventListener("szprogress",later);later();
 })();
 </script>
+<style id="szux6">
+header button#szTheme{width:70px!important;min-width:70px!important;height:34px!important;min-height:34px!important;max-height:34px!important;background:#78A0C9!important;border:0!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.45),0 1px 0 rgba(255,255,255,.35)!important;transition:background .9s!important}
+header button#szTheme::before,header button#szTheme::after{display:none!important;content:none!important}
+html[data-theme="dark"] header button#szTheme{background:#1B1D2B!important}
+.thfx{border-radius:99px;overflow:hidden}
+.thfx .rg{position:absolute;top:50%;left:17px;width:0;height:0;border-radius:50%;box-shadow:0 0 0 24px rgba(255,255,255,.14),0 0 0 36px rgba(255,255,255,.1),0 0 0 50px rgba(255,255,255,.07);transition:left .9s cubic-bezier(.65,-.2,.3,1.2)!important}
+.thfx .cld{position:absolute;left:0;right:0;bottom:-11px;height:20px;background:radial-gradient(circle 8px at 18px 13px,currentColor 98%,transparent),radial-gradient(circle 7px at 29px 15px,currentColor 98%,transparent),radial-gradient(circle 10px at 41px 12px,currentColor 98%,transparent),radial-gradient(circle 9px at 53px 9px,currentColor 98%,transparent),radial-gradient(circle 12px at 66px 4px,currentColor 98%,transparent);transition:transform .9s cubic-bezier(.5,0,.2,1)!important}
+.thfx .c1{color:#fff}.thfx .c2{color:#B4CDE8;bottom:-6px}
+.thfx .orb{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#F8C224;box-shadow:inset 2px 2px 3px rgba(255,255,255,.75),inset -2px -2px 4px rgba(140,90,0,.65),0 3px 6px rgba(0,0,0,.35);transition:transform .9s cubic-bezier(.65,-.3,.3,1.3),background .6s,box-shadow .6s!important}
+.thfx .orb u{position:absolute;border-radius:50%;background:#959EAD;box-shadow:inset 1px 1px 2px rgba(0,0,0,.3);transform:scale(0);transition:transform .45s}
+.thfx .orb u:nth-child(1){width:8px;height:8px;left:4px;top:11px}.thfx .orb u:nth-child(2){width:5px;height:5px;left:13px;top:4px}.thfx .orb u:nth-child(3){width:5px;height:5px;left:17px;top:16px}
+.thfx .st,.thfx .sk{position:absolute;transform:translateY(-30px);transition:transform .9s cubic-bezier(.3,1.3,.4,1),opacity .7s!important;opacity:0}
+.thfx .sk{width:7px;height:7px;background:#fff;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:tw 2.4s ease-in-out infinite}
+.thfx .s1{left:10px;top:9px}.thfx .s2{left:15px;top:23px}.thfx .s3{left:30px;top:17px}.thfx .k1{left:19px;top:6px}.thfx .k2{left:33px;top:23px;animation-delay:.9s}
+html[data-theme="dark"] .thfx .rg{left:53px}
+html[data-theme="dark"] .thfx .cld{transform:translateY(32px)}
+html[data-theme="dark"] .thfx .orb{transform:translateX(36px) rotate(360deg);background:#C6CCD6;box-shadow:inset 2px 2px 3px rgba(255,255,255,.85),inset -2px -2px 4px rgba(60,70,90,.55),0 3px 6px rgba(0,0,0,.5)}
+html[data-theme="dark"] .thfx .orb u{transform:scale(1);transition-delay:.35s}
+html[data-theme="dark"] .thfx .st,html[data-theme="dark"] .thfx .sk{transform:none;opacity:1}
+@media(max-width:560px){header button#szTheme{width:56px!important;min-width:56px!important;height:28px!important;min-height:28px!important;max-height:28px!important}.thfx .orb{width:20px;height:20px}.thfx .orb u{zoom:.75}html[data-theme="dark"] .thfx .orb{transform:translateX(28px) rotate(360deg)}html[data-theme="dark"] .thfx .rg{left:42px}.thfx .st,.thfx .sk{margin-top:-3px}}
+</style>
 </body>
 </html>

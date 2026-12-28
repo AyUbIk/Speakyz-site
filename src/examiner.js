@@ -366,7 +366,7 @@ function talkChip(on){
  if(!on){if(c)c.remove();return}
  if(c)return;
  c=document.createElement('div');c.id='szTalkLang';c.setAttribute('role','group');
- c.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(68px + env(safe-area-inset-top,0px));white-space:nowrap;z-index:2147483000;display:flex;gap:4px;align-items:center;padding:5px;border-radius:99px;background:rgba(20,22,45,.92);border:1px solid rgba(255,255,255,.2)';
+ c.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(68px + env(safe-area-inset-top,0px));white-space:nowrap;z-index:101;display:flex;gap:4px;align-items:center;padding:5px;border-radius:99px;background:rgba(20,22,45,.92);border:1px solid rgba(255,255,255,.2)';
  const label=document.createElement('span');label.textContent={ru:'Я говорю:',uz:'Men gapiraman:',en:'I speak:'}[L]||'I speak:';label.style.cssText='color:#fff;font-size:13px;padding:0 8px';c.appendChild(label);
  const paint=()=>{[].forEach.call(c.querySelectorAll('button'),b=>{const sel=talkLang().indexOf(b.dataset.v)===0;b.setAttribute('aria-pressed',sel);b.style.background=sel?'#FFD60A':'transparent';b.style.color=sel?'#111':'#fff'})};
  ['en','ru','uz'].forEach(v=>{const b=document.createElement('button');b.type='button';b.dataset.v=v;b.textContent=v.toUpperCase();b.style.cssText='min-width:44px;height:36px;border:0;border-radius:99px;font-weight:800;cursor:pointer';
@@ -449,66 +449,67 @@ function charState(cv){let s=CH.get(cv);if(!s){s={p:null,col0:'#2A3CFF',col1:'#8
 function inkOf(cv){let n=cv,bg='';while(n&&n.nodeType===1){const b=getComputedStyle(n).backgroundColor;if(b&&!/rgba\(0, 0, 0, 0\)|transparent/.test(b)){bg=b;break}n=n.parentElement}
  const m=/(\d+)[, ]+(\d+)[, ]+(\d+)/.exec(bg||'');const L=m?(.299*m[1]+.587*m[2]+.114*m[3]):255;return L<120?'#fff':'#10131F'}
 const LC={book:'#3D8BFF',pill:'#FF5A3C',bulb:'#FFA826',ang:'#9B7CFF'};
+/* маскот Speakyz: книжка с эмоциями; в декабре и до 15 января носит новогодний колпак */
+const XMAS=(()=>{const d=new Date();return d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=15)})();
+function faceOf(em,st,speaking){
+ if(em==='celebrate')return'celebration';if(em==='cheer')return'cheering';if(em==='greet')return'greeting';
+ if(speaking)return em==='happy'?'cheering':em==='curious'?'wishes':em==='worry'?'worry':'speaking';
+ if(st==='think')return'thinking';
+ if(em==='listen'||em==='engaged')return'listening';
+ if(em==='worry'||em==='fire')return'worry';if(em==='happy')return'cheering';if(em==='curious')return'wishes';
+ return st==='listen'?'listening':st==='idle'&&XMAS?'cozy':'greeting'}
 function drawOrb(cv,t,lv,st){
  const f=fit(cv);if(!f)return;const c=f.c,w=f.w,h=f.h;c.clearRect(0,0,w,h);
  const S=charState(cv),dt=S.last?Math.min(0.05,Math.max(0,t-S.last)):0.016;S.last=t;
- const em=emoNow(st),T=EM[em]||EM.calm,sp=RM?0.35:1;
- if(!S.p){S.p={};for(const k in T)if(typeof T[k]==='number')S.p[k]=T[k]}
- const k1=Math.min(1,dt*7);for(const k in S.p)S.p[k]+=(T[k]-S.p[k])*k1;
- const p=S.p,speaking=ST.talking||st==='say';
+ const speaking=ST.talking||st==='say',F=faceOf(emoNow(st),st,speaking),sp=RM?0:1;
+ if(S.face!==F){S.face=F;S.pop=1;if(U.Room&&cv.id==='arOrb')U.Room.dataset.emo=F}
+ S.pop=Math.max(0,(S.pop||0)-dt*3);
  S.fr=(S.fr||0)+1;if(!S.ink||S.fr%90===0)S.ink=inkOf(cv);const ink=S.ink;
- /* shape follows the state: book = speaks, pill = listens, bulb = thinks, flames = angry */
- const tgt=em==='fire'?'ang':(em==='think'||em==='worry')?'bulb':(em==='listen'||em==='engaged')?'pill':'book';
- if(!S.al){S.al={book:0,pill:0,bulb:0,ang:0};S.al[tgt]=1}
- for(const k in S.al)S.al[k]+=((k===tgt?1:0)-S.al[k])*Math.min(1,dt*9);
- /* blink and gaze */
- S.nb-=dt;if(S.nb<=0){S.blink=1;S.nb=2+Math.random()*3.2}S.blink=Math.max(0,S.blink-dt*7);
- S.ng-=dt;if(S.ng<=0){S.ng=1.2+Math.random()*2.6;if(em==='think'){S.tgx=.7;S.tgy=-.75}else if(em==='worry'||em==='fire'){S.tgx=0;S.tgy=.05}else if(speaking||em==='listen'||em==='engaged'){S.tgx=(Math.random()-.5)*.5;S.tgy=(Math.random()-.5)*.25}else{S.tgx=(Math.random()-.5)*1.1;S.tgy=(Math.random()-.5)*.5}}
- S.gx+=(S.tgx-S.gx)*Math.min(1,dt*6);S.gy+=(S.tgy-S.gy)*Math.min(1,dt*6);
- /* mouth syncs with the speech boundaries */
- if(ST.kick){S.kick=1;S.vow=ST.vow===undefined?Math.random():ST.vow;S.flip=-S.flip;ST.kick=0}S.kick=Math.max(0,S.kick-dt*5);
- let mt=0;
- if(speaking)mt=clamp(.22+.3*Math.abs(Math.sin(t*8.3+S.vow*3))*(.6+.4*Math.sin(t*3.1))+S.kick*.42,0,1);
- else if(st==='talk'||st==='type')mt=clamp(lv*.12,0,.15);
- S.m+=(mt-S.m)*Math.min(1,dt*(speaking?22:9));
- const u=Math.min(w*.3,h*.3),cx=w/2,cy=h*.46,lw=u*.085;
- const bob=sp*(Math.sin(t*1.6)*.015+(em==='happy'?-Math.abs(Math.sin(t*4.2))*.05:0)),
-  tilt=(em==='listen'?.04:em==='curious'?-.05:em==='think'?.03:0)+sp*Math.sin(t*.9)*.01,
-  shake=em==='fire'?Math.sin(t*46)*.012*p.fire:0;
+ S.nb-=dt;if(S.nb<=0){S.blink=1;S.nb=2+Math.random()*3}S.blink=Math.max(0,S.blink-dt*7);
+ if(ST.kick){S.kick=1;ST.kick=0}S.kick=Math.max(0,(S.kick||0)-dt*5);
+ const mouth=speaking?clamp(.25+.45*Math.abs(Math.sin(t*9))+(S.kick||0)*.3,0,1):0;S.m+=(mouth-S.m)*Math.min(1,dt*22);
+ const u=Math.min(w*.27,h*.34),cx=w/2,cy=h*.55,lw=u*.105,BLUE='#3D7BFF',RED='#F04444';
+ const happy=F==='cheering'||F==='celebration';
+ const bob=sp*(Math.sin(t*1.7)*.035+(happy?-Math.abs(Math.sin(t*4.4))*.08:0)-S.pop*S.pop*.07);
+ const tilt=sp*((F==='wishes'?-.09:F==='cheering'?.08*Math.sin(t*4.4):F==='thinking'?.06:F==='listening'?-.04:0)+Math.sin(t*1.1)*.012);
  c.lineCap='round';c.lineJoin='round';
- /* soft shadow */
- c.fillStyle=ink;c.globalAlpha=.09;c.beginPath();c.ellipse(cx,cy+u*1.05,u*(.95-bob*1.5),u*.11,0,0,7);c.fill();c.globalAlpha=1;
- c.save();c.translate(cx+shake*u,cy+bob*u);c.rotate(tilt);
- const A=S.al,sc=a=>.9+.1*a;
- /* book: open pages */
- if(A.book>.02){c.save();c.globalAlpha=A.book;c.scale(sc(A.book),sc(A.book));c.strokeStyle=LC.book;c.lineWidth=lw;
-  c.beginPath();c.moveTo(-u*1.08,-u*.4);c.quadraticCurveTo(-u*.55,-u*.62,0,-u*.36);c.quadraticCurveTo(u*.55,-u*.62,u*1.08,-u*.4);c.lineTo(u*1.02,u*.4);c.quadraticCurveTo(u*.55,u*.18,0,u*.44);c.quadraticCurveTo(-u*.55,u*.18,-u*1.02,u*.4);c.closePath();c.stroke();
-  c.lineWidth=lw*.55;c.beginPath();c.moveTo(-u*.98,u*.54);c.quadraticCurveTo(-u*.5,u*.32,0,u*.58);c.quadraticCurveTo(u*.5,u*.32,u*.98,u*.54);c.stroke();c.restore()}
- /* pill: listening */
- if(A.pill>.02){c.save();c.globalAlpha=A.pill;c.scale(sc(A.pill),sc(A.pill));c.strokeStyle=LC.pill;c.lineWidth=lw;rr(c,-u,-u*.52,u*2,u*1.04,u*.52);c.stroke();c.restore()}
- /* bulb: thinking */
- if(A.bulb>.02){c.save();c.globalAlpha=A.bulb;c.scale(sc(A.bulb),sc(A.bulb));c.translate(0,-u*.04);c.strokeStyle=LC.bulb;c.lineWidth=lw;
-  c.beginPath();c.arc(0,-u*.12,u*.66,1.03,Math.PI-1.03,true);c.lineTo(-u*.34,u*.74);c.quadraticCurveTo(-u*.34,u*.84,-u*.24,u*.84);c.lineTo(u*.24,u*.84);c.quadraticCurveTo(u*.34,u*.84,u*.34,u*.74);c.closePath();c.stroke();c.restore()}
- /* angry: purple capsule with flames */
- if(A.ang>.02){c.save();c.globalAlpha=A.ang;c.scale(sc(A.ang),sc(A.ang));c.strokeStyle=LC.ang;c.lineWidth=lw;rr(c,-u,-u*.52,u*2,u*1.04,u*.52);c.stroke();
-  c.strokeStyle='#FF4B2B';c.lineWidth=lw*.8;for(let i=0;i<5;i++){const x=(i-2)*u*.4,ph=t*9+i*1.9,fh=u*(.3+.14*Math.abs(Math.sin(ph)))*(i===2?1.25:1),y0=-u*.5-Math.abs(i-2)*u*.05;
-   c.beginPath();c.moveTo(x-u*.12,y0);c.quadraticCurveTo(x-u*.12,y0-fh*.55,x+Math.sin(ph*.7)*u*.05,y0-fh);c.quadraticCurveTo(x+u*.12,y0-fh*.5,x+u*.12,y0);c.stroke()}c.restore()}
- /* face */
- const fy=u*(-.04*A.book-.17*A.bulb),ex=u*(.3-.05*A.bulb),bl=1-S.blink*.92,ew=u*.072*p.eye,eh=u*.082*p.eye*bl;
- for(let sg=-1;sg<=1;sg+=2){const x=sg*ex+S.gx*u*.045,y=fy-u*.05+S.gy*u*.035;
-  if(p.arch>.5){c.strokeStyle=ink;c.lineWidth=lw*.8;c.beginPath();c.arc(sg*ex,y+u*.04,u*.08,Math.PI*1.1,Math.PI*1.9);c.stroke()}
-  else{c.fillStyle=ink;c.beginPath();c.ellipse(x,y,ew,Math.max(u*.012,eh),0,0,7);c.fill()}
-  const ba=Math.abs(p.browA);if(ba>.12){const by=y-u*.2;c.strokeStyle=ink;c.globalAlpha=Math.min(1,ba);c.lineWidth=lw*.7;c.beginPath();c.moveTo(sg*(ex-u*.1),by-p.browA*u*.07);c.lineTo(sg*(ex+u*.1),by+p.browA*u*.025);c.stroke();c.globalAlpha=1}}
- const my=fy+u*.16,m=S.m,sm=p.smile;c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=lw*.8;
- if(m<.07){const mw=u*.13;c.beginPath();c.moveTo(-mw,my);c.quadraticCurveTo(0,my+sm*u*.2,mw,my);c.stroke()}
- else{const rx=u*(.1+.06*m*(S.flip>0?1:.8)),ry=u*(.03+.17*m);c.beginPath();c.ellipse(0,my+ry*.5,rx,ry,0,0,7);c.fill()}
- /* worry: one drop of sweat */
- if(p.sweat>.05){const ph=(t*.7)%1,sx=u*.82,sy=-u*.1+ph*u*.5;c.globalAlpha=p.sweat*(1-ph*.6);c.strokeStyle='#59B8FF';c.lineWidth=lw*.6;c.beginPath();c.moveTo(sx,sy-u*.13);c.quadraticCurveTo(sx+u*.1,sy+u*.02,sx,sy+u*.08);c.quadraticCurveTo(sx-u*.1,sy+u*.02,sx,sy-u*.13);c.stroke();c.globalAlpha=1}
+ c.fillStyle=BLUE;c.globalAlpha=.18;c.beginPath();c.ellipse(cx,cy+u*.95,u*(.95+bob),u*.09,0,0,7);c.fill();c.globalAlpha=1;
+ /* звуковые волны, когда слушает */
+ if(F==='listening'&&st==='listen'){c.strokeStyle='#22D3A5';c.lineWidth=lw*.45;for(let i=1;i<=3;i++){c.globalAlpha=clamp(lv*1.4-(i-1)*.25,0,1);for(const s of[-1,1]){c.beginPath();c.arc(cx+s*u*1.05,cy,u*(.14+i*.13),s>0?-.8:Math.PI-.8,s>0?.8:Math.PI+.8);c.stroke()}}c.globalAlpha=1}
+ c.save();c.translate(cx,cy+bob*u);c.rotate(tilt);const k=1+S.pop*.05;c.scale(k,2-k);
+ /* книга */
+ c.fillStyle='rgba(61,123,255,.10)';c.strokeStyle=BLUE;c.lineWidth=lw;
+ c.beginPath();c.moveTo(-u*1.12,-u*.56);c.quadraticCurveTo(-u*.55,-u*.76,0,-u*.5);c.quadraticCurveTo(u*.55,-u*.76,u*1.12,-u*.56);c.lineTo(u*1.04,u*.46);c.quadraticCurveTo(u*.55,u*.26,0,u*.54);c.quadraticCurveTo(-u*.55,u*.26,-u*1.04,u*.46);c.closePath();c.fill();c.stroke();
+ c.lineWidth=lw*.55;c.beginPath();c.moveTo(-u,u*.66);c.quadraticCurveTo(-u*.5,u*.46,0,u*.72);c.quadraticCurveTo(u*.5,u*.46,u,u*.66);c.stroke();
+ /* лицо */
+ const ex=u*.34,ey=-u*.12;c.strokeStyle=ink;c.fillStyle=ink;c.lineWidth=lw*.62;
+ const dot=(x,sq)=>{c.beginPath();c.ellipse(x,ey,u*.078,Math.max(u*.012,u*.105*sq),0,0,7);c.fill()};
+ const arc=(x,up)=>{c.beginPath();c.arc(x,ey+(up?u*.05:-u*.04),u*.11,up?Math.PI*1.15:Math.PI*.15,up?Math.PI*1.85:Math.PI*.85);c.stroke()};
+ const brow=(x,y1,y2)=>{c.beginPath();c.moveTo(x-u*.11,y1);c.lineTo(x+u*.11,y2);c.stroke()};
+ const bl=1-(S.blink||0)*.92;
+ if(F==='listening'||F==='cozy'){arc(-ex,false);arc(ex,false)}
+ else if(happy){arc(-ex,true);arc(ex,true)}
+ else if(F==='wishes'){dot(-ex,bl);arc(ex,true);brow(-ex,ey-u*.24,ey-u*.28)}
+ else{const gx=F==='thinking'?u*.05:0;dot(-ex+gx,bl);dot(ex+gx,bl)}
+ if(F==='thinking'){brow(-ex,ey-u*.23,ey-u*.23);brow(ex,ey-u*.32,ey-u*.22)}
+ if(F==='worry'){brow(-ex,ey-u*.2,ey-u*.29);brow(ex,ey-u*.29,ey-u*.2)}
+ const my=u*.14;
+ if(F==='speaking'||happy){const open=happy?Math.max(.55,S.m):Math.max(.12,S.m),rx=u*(F==='celebration'?.22:.17);c.beginPath();c.moveTo(-rx,my-u*.02);c.lineTo(rx,my-u*.02);c.bezierCurveTo(rx,my+u*.3*open,-rx,my+u*.3*open,-rx,my-u*.02);c.fill()}
+ else if(F==='thinking'){c.beginPath();c.moveTo(-u*.11,my+u*.05);c.quadraticCurveTo(0,my-u*.02,u*.12,my+u*.01);c.stroke()}
+ else{const d=F==='worry'?-.09:.11;c.beginPath();c.moveTo(-u*.15,my);c.quadraticCurveTo(0,my+u*d*1.6,u*.15,my);c.stroke()}
+ if(F!=='worry'&&F!=='thinking'){c.fillStyle='#FF7A8A';c.globalAlpha=.35;for(const s of[-1,1]){c.beginPath();c.ellipse(s*u*.6,u*.08,u*.1,u*.065,0,0,7);c.fill()}c.globalAlpha=1}
+ /* новогодний колпак */
+ if(XMAS){const sw=sp*Math.sin(t*2.3)*u*.04;c.fillStyle=RED;c.strokeStyle=ink==='#fff'?'#0B0F2E':'#fff';c.lineWidth=lw*.35;
+  c.beginPath();c.moveTo(-u*.52,-u*.66);c.bezierCurveTo(-u*.34,-u*1.24,u*.22,-u*1.38,u*.56,-u*1.02);c.lineTo(u*.78+sw,-u*.8);c.quadraticCurveTo(u*.5,-u*.88,u*.46,-u*.64);c.closePath();c.fill();c.stroke();
+  c.fillStyle='#fff';rr(c,-u*.64,-u*.72,u*1.22,u*.24,u*.12);c.fill();c.stroke();c.beginPath();c.arc(u*.8+sw,-u*.76,u*.13,0,7);c.fill();c.stroke()}
  c.restore();
- /* listening: sound bars under the capsule */
- if(A.pill>.05){c.strokeStyle=LC.pill;c.lineWidth=u*.05;const on=st==='listen'?1:.35;for(let i=0;i<7;i++){const a=lv*(.55+.45*Math.sin(t*9+i*1.7))*on,hh=u*(.06+a*.5),x=cx+(i-3)*u*.2,y=cy+u*.84;c.globalAlpha=A.pill;c.beginPath();c.moveTo(x,y-hh/2);c.lineTo(x,y+hh/2);c.stroke()}c.globalAlpha=1}
- /* happy: three small rays */
- if(p.spark>.05){c.strokeStyle='#FFB800';c.lineWidth=lw*.6;for(let i=0;i<3;i++){const a=-.9+i*.45+Math.sin(t*3+i)*.05,sc2=.5+.5*Math.sin(t*3+i*1.3);c.globalAlpha=p.spark*(.4+.6*sc2);c.beginPath();c.moveTo(cx+Math.cos(a)*u*1.3,cy+Math.sin(a)*u*.95);c.lineTo(cx+Math.cos(a)*u*1.48,cy+Math.sin(a)*u*1.1);c.stroke()}c.globalAlpha=1}}
+ /* украшения вокруг */
+ const flake=(x,y,r)=>{c.strokeStyle=ink;c.lineWidth=lw*.28;for(let i=0;i<3;i++){const a=i*Math.PI/3+t*.5*sp;c.beginPath();c.moveTo(x-Math.cos(a)*r,y-Math.sin(a)*r);c.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r);c.stroke()}};
+ if(F==='cozy'){flake(cx-u*1.45,cy-u*.35,u*.14);flake(cx+u*1.45,cy+u*.1,u*.17);flake(cx+u*1.3,cy-u*.75,u*.09)}
+ if(F==='wishes'){c.fillStyle='#FFD60A';star(c,cx+u*1.4,cy-u*.35,u*(.14+.05*Math.sin(t*4)));star(c,cx-u*1.38,cy+u*.1,u*(.1+.04*Math.cos(t*5)))}
+ if(F==='cheering'){const x=cx+u*1.45,y=cy-u*.6+sp*Math.sin(t*4)*u*.07;c.fillStyle=RED;rr(c,x-u*.18,y-u*.08,u*.36,u*.3,u*.04);c.fill();c.strokeStyle='#FFD60A';c.lineWidth=lw*.4;c.beginPath();c.moveTo(x,y-u*.08);c.lineTo(x,y+u*.22);c.moveTo(x,y-u*.08);c.quadraticCurveTo(x-u*.16,y-u*.26,x-u*.1,y-u*.08);c.moveTo(x,y-u*.08);c.quadraticCurveTo(x+u*.16,y-u*.26,x+u*.1,y-u*.08);c.stroke()}
+ if(F==='celebration'){const cl=['#FFD60A',RED,'#22D3A5','#3D7BFF','#FF7AD9'];for(let i=0;i<22;i++){const ph=(t*.45*(sp||.001)+i*.137)%1,x=cx+Math.sin(i*7.3)*u*1.9,y=cy-u*1.5+ph*u*2.6;c.save();c.translate(x,y);c.rotate(t*3+i);c.globalAlpha=1-ph*.7;c.fillStyle=cl[i%5];c.fillRect(-u*.05,-u*.025,u*.1,u*.05);c.restore()}c.globalAlpha=1}
+ if(F==='thinking'){c.fillStyle='#FFD60A';for(let i=0;i<3;i++){c.globalAlpha=.35+.65*Math.max(0,Math.sin(t*4-i));c.beginPath();c.arc(cx+u*1.3+i*u*.17,cy-u*.6-i*u*.13,u*(.04+i*.018),0,7);c.fill()}c.globalAlpha=1}}
 
 window.szExamEmo=function(k,ms){ST.emoOv={k:k,until:Date.now()+(ms||3000)}};
 function drawWave(){
@@ -561,7 +562,7 @@ function tickAnswer(A,t){
   showAuto(0);return}
  if(A.hinted){A.hinted=false;showHint('')}
  const useA=ST.an&&!A.audioDead,last=useA?A.lastV:(A.lastR||A.t0),speaking=useA?A.open:(t-last<1.2),silent=t-last;
- const need=A.part===2&&!A.round?(el_>40?7:1e9):(window.szTalkOn?1.4:ST.set.auto>0&&A.autoOk?+ST.set.auto:1e9);
+ const need=A.part===2&&!A.round?(el_>40?7:1e9):(window.szTalkOn?1.2:ST.set.auto>0&&A.autoOk?+ST.set.auto:1e9);
  if(!speaking&&need<1e9){if(silent>need)return A.finish('auto');showAuto(silent>1.2?silent/need:0)}else showAuto(0)}
 function showAuto(f){U.Auto.style.transform='scaleX('+clamp(f,0,1)+')'}
 function showTimer(A,el_){
@@ -707,13 +708,42 @@ async function runStep(s,st){
   setState('think');setButtons({});showQ('');showHint(T[L].aiThink);
   const fq=await aiFollow(s,st,A);showHint('');
   if(fq&&!s.abort){s.follow++;await ask(s,fq,{part:3,follow:true,max:75})}}}
-const EMOMAP={happy:'happy',laugh:'happy',surprised:'curious',curious:'curious',worried:'worry',thinking:'think',friendly:'friendly'};
+/* окно свободного разговора: что вы сказали, исправление и счётчики */
+let talkN=0,talkF=0;
+const TU={ru:['Вы сказали','Исправление','Реплик','Исправлений'],uz:['Siz aytdingiz','Tuzatish','Replikalar','Tuzatishlar'],en:['You said','Correction','Turns','Fixes']};
+function talkUI(){talkN=0;talkF=0;let box=document.getElementById('arTalk');if(box)box.remove();
+ box=document.createElement('div');box.id='arTalk';box.innerHTML='<div class="arstat"><span></span><span></span></div><div class="aryou" hidden><small></small><p></p></div><div class="arfix" hidden><small></small><p></p></div>';
+ U.Q.parentNode.insertBefore(box,U.Q.nextSibling);talkStat()}
+function talkStat(){const d=TU[L]||TU.en,s=document.querySelectorAll('#arTalk .arstat span');if(s.length){s[0].textContent=d[2]+': '+talkN;s[1].textContent=d[3]+': '+talkF}}
+function talkSaid(t){talkN++;const b=document.querySelector('#arTalk .aryou');if(!b)return;b.hidden=false;b.firstChild.textContent=(TU[L]||TU.en)[0];b.lastChild.textContent=t.slice(0,220);document.querySelector('#arTalk .arfix').hidden=true;talkStat()}
+function talkFix(r){const m=/Quick fix:\s*(.+?['’"”»]\s*[.!])(?:\s|$)/i.exec(r)||/Quick fix:\s*([^.!?]+[.!?])/i.exec(r),b=document.querySelector('#arTalk .arfix');if(!b||!m)return;talkF++;b.hidden=false;b.firstChild.textContent=(TU[L]||TU.en)[1];b.lastChild.textContent=m[1];talkStat()}
+(function(){const s=document.createElement('style');s.textContent=`
+#arRoom{--ec:#2A3CFF;isolation:isolate}
+#arRoom::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-color:var(--ec);opacity:.34;-webkit-mask:radial-gradient(70% 48% at 50% 24%,#000,transparent);mask:radial-gradient(70% 48% at 50% 24%,#000,transparent);transition:background-color 1s}
+#arRoom[data-emo="listening"]{--ec:#12B886}#arRoom[data-emo="thinking"]{--ec:#F59F00}#arRoom[data-emo="speaking"]{--ec:#3D7BFF}#arRoom[data-emo="cheering"]{--ec:#FF4B7A}#arRoom[data-emo="celebration"]{--ec:#FFD60A}#arRoom[data-emo="wishes"]{--ec:#7C5CFF}#arRoom[data-emo="worry"]{--ec:#64748B}
+#arRoom #arOrb{width:100%;max-width:520px;height:clamp(170px,28vh,280px)}
+#arTalk{width:100%;max-width:560px;display:flex;flex-direction:column;gap:8px}
+#arTalk .arstat{display:flex;justify-content:center;gap:8px}#arTalk .arstat span{font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.1)}
+#arTalk .aryou,#arTalk .arfix{text-align:left;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);animation:arIn .35s ease both}
+#arTalk .arfix{background:rgba(255,214,10,.14);border-color:rgba(255,214,10,.5)}
+#arTalk small{display:block;font-weight:800;font-size:12px;opacity:.7}#arTalk p{margin:2px 0 0;font-size:15px;line-height:1.4}
+body:has(#szTalkLang) .stkov{visibility:hidden!important;pointer-events:none!important}
+body:has(#szTalkLang) #arRoom .arstage>*{flex-shrink:0}
+body:has(#szTalkLang) #arRoom #arOrb{height:clamp(130px,20vh,240px)}
+body:has(#szTalkLang) #arRoom .arq{font-size:clamp(1rem,2.4vh,1.3rem);line-height:1.35}
+body:has(#szTalkLang) #arRoom .arhint,body:has(#szTalkLang) #arRoom .arlive{display:none}
+#arTalk .arfix{order:1}#arTalk .aryou{order:2}#arTalk .arstat{order:3}
+body:has(#szTalkLang) #arRoom .arstage{overflow-y:auto;justify-content:flex-start;padding-top:56px}
+@keyframes arIn{from{opacity:0;transform:translateY(10px)}}`+(XMAS?`
+#arRoom::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(3px 3px at 70% 60%,rgba(255,255,255,.8),transparent),radial-gradient(1.5px 1.5px at 45% 80%,#fff,transparent),radial-gradient(2.5px 2.5px at 85% 15%,rgba(255,255,255,.7),transparent);background-size:260px 260px;animation:arSnow 14s linear infinite;opacity:.55}
+@keyframes arSnow{to{background-position:60px 260px}}@media(prefers-reduced-motion:reduce){#arRoom::after{animation:none}}`:'');document.head.appendChild(s)})();
+const EMOMAP={happy:'happy',laugh:'happy',surprised:'curious',curious:'curious',worried:'worry',thinking:'think',friendly:'friendly',cheer:'cheer',celebrate:'celebrate'};
 async function runTalk(s){
  const hist=[],lab={ru:'Свободный разговор',uz:'Erkin suhbat',en:'Free talk'};
  U.Part.textContent=lab[L]||lab.en;ST.curQ='';
  const hi=["Hey! I'm Alex. So, what's on your mind today? We can talk about anything you like.","Hi there! I'm Alex. What would you like to chat about today?"];
  let reply=pick(hi),silent=0;
- ST.emoOv={k:'happy',until:Date.now()+2600};showQ(reply);setState('say');await say(reply);hist.push({role:'assistant',content:reply});
+ talkUI();ST.emoOv={k:'greet',until:Date.now()+2600};showQ(reply);setState('say');await say(reply);hist.push({role:'assistant',content:reply});
  while(!s.abort){
   const A=await listen({part:0,q:'',max:120,warm:true});
   if(s.abort)return;
@@ -723,7 +753,7 @@ async function runTalk(s){
    if(silent>=3){const m="Are you still there? Let's take a break. Come back whenever you like!";showQ(m);setState('say');await say(m);return}
    const m=silent===1?"Take your time, I'm listening.":"Would you like to talk about something else? Maybe your weekend, or your favourite food?";
    showQ(m);setState('say');await say(m);hist.push({role:'assistant',content:m});continue}
-  silent=0;hist.push({role:'user',content:txt.slice(0,600)});
+  silent=0;hist.push({role:'user',content:txt.slice(0,600)});talkSaid(txt);
   if(txt.split(/\s+/).length<12&&/\b(bye|goodbye|see you|i have to go|let's stop)\b/i.test(txt)){
    const m="Aw, it was really nice talking to you. Bye for now, see you soon!";ST.emoOv={k:'happy',until:Date.now()+4000};showQ(m);setState('say');await say(m);return}
   setState('think');setButtons({});showQ('');showHint('');
@@ -734,9 +764,11 @@ async function runTalk(s){
   r=r.replace(/\[\w+\]/g,'').replace(/\s+/g,' ').trim();
   if(!r){const fb=["Interesting. Can you tell me more about that?","I see. What made you feel that way?","Thanks for sharing. What do you usually do in your free time?","That sounds nice. How often do you do that?"];r=fb[hist.length%fb.length];emo='friendly'}
   hist.push({role:'assistant',content:r});
+  talkFix(r);
   ST.emoOv={k:EMOMAP[emo]||'friendly',until:Date.now()+Math.min(7000,1800+r.length*60)};
   showQ(r);setState('say');await say(r)}}
 async function runSteps(s){
+ document.getElementById('arTalk')?.remove();
  if(s.mode==='talk'){talkChip(true);const w=setInterval(()=>{if(s.abort||ST.sess!==s)talkChip(false),clearInterval(w)},300);try{await runTalk(s)}finally{clearInterval(w);talkChip(false)}return}
  for(let i=0;i<s.steps.length&&!s.abort;i++){s.idx=i;await runStep(s,s.steps[i])}
  if(!s.abort){setPart(3);setButtons({});ST.curQ='';const t='Thank you very much. That is the end of the Speaking test.';showQ(t);setState('say');await say(t)}}

@@ -52,11 +52,27 @@
     if (s) out.push(s);
     return out;
   }
+  var gen = 0;
+  /* аудио запрашивается заранее: пока звучит первая фраза, следующие уже готовятся */
+  function getUrl(text) {
+    if (!cache[text]) {
+      cache[text] = fetch(base() + "/api/tts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: text }) })
+        .then(function (r) { if (!r.ok) throw new Error("tts"); return r.blob(); })
+        .then(function (b) { return URL.createObjectURL(b); });
+      cache[text].catch(function () { delete cache[text]; });
+    }
+    return cache[text];
+  }
+  function splitFirst(t) {
+    var s = String(t).replace(/\s+/g, " ").trim(), m = /^(.{12,140}?[.!?])\s+(.+)$/.exec(s);
+    return m ? [m[1]].concat(chunkText(m[2], 220)) : chunkText(s, 220);
+  }
   window.szSpeak = function (text, opts) {
     text = String(text || "").trim();
     if (!text) return Promise.resolve();
-    var parts = chunkText(text, 280), last = Promise.resolve();
+    var parts = splitFirst(text), last = Promise.resolve();
     window.szStop();
+    parts.forEach(function (part) { getUrl(part.slice(0, 300)); });
     parts.forEach(function (part) { last = window.szSpeakOne(part, opts, true); });
     return last;
   };
@@ -64,25 +80,22 @@
     text = String(text || "").trim().slice(0, 300);
     if (!text) return Promise.resolve();
     if (!noStop) window.szStop();
+    var mine = gen;
     /* phrases play one after another, never on top of each other */
     queue = queue.then(function () {
-      if (cache[text]) return playUrl(cache[text]);
-      return fetch(base() + "/api/tts", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: text })
-      }).then(function (r) {
-        if (!r.ok) throw new Error("tts");
-        return r.blob();
-      }).then(function (blob) {
-        var url = URL.createObjectURL(blob);
-        cache[text] = url;
-        return playUrl(url);
-      }).catch(function () { return browserSpeak(text); });
+      if (mine !== gen) return;
+      return getUrl(text).then(function (url) { if (mine === gen) return playUrl(url); })
+        .catch(function () { if (mine === gen) return browserSpeak(text); });
     });
     return queue;
   };
+  /* убирает сигнал «рации» после фраз */
+  try {
+    var os = window.OscillatorNode && OscillatorNode.prototype.start;
+    if (os) OscillatorNode.prototype.start = function () { if (this.type === "square") return; return os.apply(this, arguments); };
+  } catch (e) {}
   window.szStop = function () {
+    gen++;
     try { A.pause(); A.onended = null; A.onerror = null; } catch (e) {}
     try { window.speechSynthesis && speechSynthesis.cancel(); } catch (e) {}
   };
