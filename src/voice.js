@@ -16,8 +16,8 @@
         var sy = window.speechSynthesis;
         if (!sy || !window.SpeechSynthesisUtterance) { res(); return; }
         var u = new SpeechSynthesisUtterance(text);
-        u.lang = "en-GB"; u.rate = 0.95;
-        var vs = (sy.getVoices() || []).filter(function (x) { return /^en/i.test(x.lang); });
+        u.lang = /[А-Яа-яЁё]/.test(text) ? "ru-RU" : "en-GB"; u.rate = 0.95;
+        var vs = (sy.getVoices() || []).filter(function (x) { return (u.lang === "ru-RU" ? /^ru/i : /^en/i).test(x.lang); });
         var pick = vs.find(function (x) { return /en[-_]GB/i.test(x.lang); }) || vs[0];
         if (pick) u.voice = pick;
         var done = false, fin = function () { if (!done) { done = true; res(); } };

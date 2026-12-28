@@ -359,12 +359,26 @@ function stopRec(A){
   A.mr.onstop=()=>{try{const b=new Blob(A.chunks,{type:A.mime});if(b.size>800){A.clip=URL.createObjectURL(b);A.blob=b}}catch(e){}fin()};
   try{A.mr.stop()}catch(e){fin()}setTimeout(fin,1500)})}
 
+/* ---------- язык, на котором говорит ученик в свободном разговоре ---------- */
+function talkLang(){let v='en';try{v=localStorage.getItem('sz_talk_lang')||'en'}catch(e){}return{en:'en-GB',ru:'ru-RU',uz:'uz-UZ'}[v]||'en-GB'}
+function talkChip(on){
+ window.szTalkOn=on;let c=document.getElementById('szTalkLang');
+ if(!on){if(c)c.remove();return}
+ if(c)return;
+ c=document.createElement('div');c.id='szTalkLang';c.setAttribute('role','group');
+ c.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(68px + env(safe-area-inset-top,0px));white-space:nowrap;z-index:2147483000;display:flex;gap:4px;align-items:center;padding:5px;border-radius:99px;background:rgba(20,22,45,.92);border:1px solid rgba(255,255,255,.2)';
+ const label=document.createElement('span');label.textContent={ru:'Я говорю:',uz:'Men gapiraman:',en:'I speak:'}[L]||'I speak:';label.style.cssText='color:#fff;font-size:13px;padding:0 8px';c.appendChild(label);
+ const paint=()=>{[].forEach.call(c.querySelectorAll('button'),b=>{const sel=talkLang().indexOf(b.dataset.v)===0;b.setAttribute('aria-pressed',sel);b.style.background=sel?'#FFD60A':'transparent';b.style.color=sel?'#111':'#fff'})};
+ ['en','ru','uz'].forEach(v=>{const b=document.createElement('button');b.type='button';b.dataset.v=v;b.textContent=v.toUpperCase();b.style.cssText='min-width:44px;height:36px;border:0;border-radius:99px;font-weight:800;cursor:pointer';
+  b.onclick=()=>{try{localStorage.setItem('sz_talk_lang',v)}catch(e){}paint();try{window.szRec&&window.szRec.stop()}catch(e){}};c.appendChild(b)});
+ (document.querySelector('dialog[open]')||document.body).appendChild(c);paint()}
 /* ---------- speech recognition (per answer, restarts itself) ---------- */
 function startSR(A){
  if(!SRC||!A.listening)return;
  const inst={sf:'',itm:'',conf:[],t:performance.now(),got:false,end:null};A.insts.push(inst);
  let r;try{r=new SRC()}catch(e){return}
- r.lang='en-GB';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+ r.lang=window.szTalkOn?talkLang():'en-GB';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+ if(window.szTalkOn)window.szRec=r;
  r.onresult=e=>{
   const fin=[];let itm='';
   for(let i=0;i<e.results.length;i++){const res=e.results[i],tr=String(res[0].transcript||'').trim();if(!tr)continue;
@@ -547,7 +561,7 @@ function tickAnswer(A,t){
   showAuto(0);return}
  if(A.hinted){A.hinted=false;showHint('')}
  const useA=ST.an&&!A.audioDead,last=useA?A.lastV:(A.lastR||A.t0),speaking=useA?A.open:(t-last<1.2),silent=t-last;
- const need=A.part===2&&!A.round?(el_>40?7:1e9):(ST.set.auto>0&&A.autoOk?+ST.set.auto:1e9);
+ const need=A.part===2&&!A.round?(el_>40?7:1e9):(window.szTalkOn?1.4:ST.set.auto>0&&A.autoOk?+ST.set.auto:1e9);
  if(!speaking&&need<1e9){if(silent>need)return A.finish('auto');showAuto(silent>1.2?silent/need:0)}else showAuto(0)}
 function showAuto(f){U.Auto.style.transform='scaleX('+clamp(f,0,1)+')'}
 function showTimer(A,el_){
@@ -723,7 +737,7 @@ async function runTalk(s){
   ST.emoOv={k:EMOMAP[emo]||'friendly',until:Date.now()+Math.min(7000,1800+r.length*60)};
   showQ(r);setState('say');await say(r)}}
 async function runSteps(s){
- if(s.mode==='talk'){await runTalk(s);return}
+ if(s.mode==='talk'){talkChip(true);const w=setInterval(()=>{if(s.abort||ST.sess!==s)talkChip(false),clearInterval(w)},300);try{await runTalk(s)}finally{clearInterval(w);talkChip(false)}return}
  for(let i=0;i<s.steps.length&&!s.abort;i++){s.idx=i;await runStep(s,s.steps[i])}
  if(!s.abort){setPart(3);setButtons({});ST.curQ='';const t='Thank you very much. That is the end of the Speaking test.';showQ(t);setState('say');await say(t)}}
 function prepareRoom(s){
