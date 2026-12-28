@@ -10,23 +10,7 @@
   A.setAttribute("playsinline", "");
   function base() { return window.SZ_API || ""; }
   /* запасной голос: если сервер не отдал аудио (нет адреса Worker, сеть, лимит), говорит встроенный голос браузера */
-  function browserSpeak(text) {
-    return new Promise(function (res) {
-      try {
-        var sy = window.speechSynthesis;
-        if (!sy || !window.SpeechSynthesisUtterance) { res(); return; }
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = /[А-Яа-яЁё]/.test(text) ? "ru-RU" : "en-GB"; u.rate = 0.95;
-        var vs = (sy.getVoices() || []).filter(function (x) { return (u.lang === "ru-RU" ? /^ru/i : /^en/i).test(x.lang); });
-        var pick = vs.find(function (x) { return /en[-_]GB/i.test(x.lang); }) || vs[0];
-        if (pick) u.voice = pick;
-        var done = false, fin = function () { if (!done) { done = true; res(); } };
-        u.onend = fin; u.onerror = fin;
-        setTimeout(fin, Math.min(20000, text.length * 110 + 3000));
-        sy.cancel(); sy.speak(u);
-      } catch (e) { res(); }
-    });
-  }
+  function browserSpeak(text) { return Promise.resolve(); }
   function playUrl(url) {
     return new Promise(function (res) {
       /* таймаут: если событие ended не придёт, очередь озвучки не зависнет */

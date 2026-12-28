@@ -361,23 +361,13 @@ function stopRec(A){
 
 /* ---------- язык, на котором говорит ученик в свободном разговоре ---------- */
 function talkLang(){let v='en';try{v=localStorage.getItem('sz_talk_lang')||'en'}catch(e){}return{en:'en-GB',ru:'ru-RU',uz:'uz-UZ'}[v]||'en-GB'}
-function talkChip(on){
- window.szTalkOn=on;let c=document.getElementById('szTalkLang');
- if(!on){if(c)c.remove();return}
- if(c)return;
- c=document.createElement('div');c.id='szTalkLang';c.setAttribute('role','group');
- c.style.cssText='position:fixed;left:50%;transform:translateX(-50%);top:calc(68px + env(safe-area-inset-top,0px));white-space:nowrap;z-index:101;display:flex;gap:4px;align-items:center;padding:5px;border-radius:99px;background:rgba(20,22,45,.92);border:1px solid rgba(255,255,255,.2)';
- const label=document.createElement('span');label.textContent={ru:'Я говорю:',uz:'Men gapiraman:',en:'I speak:'}[L]||'I speak:';label.style.cssText='color:#fff;font-size:13px;padding:0 8px';c.appendChild(label);
- const paint=()=>{[].forEach.call(c.querySelectorAll('button'),b=>{const sel=talkLang().indexOf(b.dataset.v)===0;b.setAttribute('aria-pressed',sel);b.style.background=sel?'#FFD60A':'transparent';b.style.color=sel?'#111':'#fff'})};
- ['en','ru','uz'].forEach(v=>{const b=document.createElement('button');b.type='button';b.dataset.v=v;b.textContent=v.toUpperCase();b.style.cssText='min-width:44px;height:36px;border:0;border-radius:99px;font-weight:800;cursor:pointer';
-  b.onclick=()=>{try{localStorage.setItem('sz_talk_lang',v)}catch(e){}paint();try{window.szRec&&window.szRec.stop()}catch(e){}};c.appendChild(b)});
- (document.querySelector('dialog[open]')||document.body).appendChild(c);paint()}
+function talkChip(on){window.szTalkOn=!!on}
 /* ---------- speech recognition (per answer, restarts itself) ---------- */
 function startSR(A){
  if(!SRC||!A.listening)return;
  const inst={sf:'',itm:'',conf:[],t:performance.now(),got:false,end:null};A.insts.push(inst);
  let r;try{r=new SRC()}catch(e){return}
- r.lang=window.szTalkOn?talkLang():'en-GB';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+ r.lang='en-GB';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
  if(window.szTalkOn)window.szRec=r;
  r.onresult=e=>{
   const fin=[];let itm='';
