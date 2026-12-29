@@ -47,21 +47,22 @@
     }
     return cache[text];
   }
+  /* один запрос озвучки на ответ: так бесплатный лимит тратится в 2-3 раза медленнее */
   function splitFirst(t) {
-    var s = String(t).replace(/\s+/g, " ").trim(), m = /^(.{12,140}?[.!?])\s+(.+)$/.exec(s);
-    return m ? [m[1]].concat(chunkText(m[2], 220)) : chunkText(s, 220);
+    var s = String(t).replace(/\s+/g, " ").trim();
+    return s.length <= 600 ? [s] : chunkText(s, 550);
   }
   window.szSpeak = function (text, opts) {
     text = String(text || "").trim();
     if (!text) return Promise.resolve();
     var parts = splitFirst(text), last = Promise.resolve();
     window.szStop();
-    parts.forEach(function (part) { getUrl(part.slice(0, 300)); });
+    parts.forEach(function (part) { getUrl(part.slice(0, 600)); });
     parts.forEach(function (part) { last = window.szSpeakOne(part, opts, true); });
     return last;
   };
   window.szSpeakOne = function (text, opts, noStop) {
-    text = String(text || "").trim().slice(0, 300);
+    text = String(text || "").trim().slice(0, 600);
     if (!text) return Promise.resolve();
     if (!noStop) window.szStop();
     var mine = gen;

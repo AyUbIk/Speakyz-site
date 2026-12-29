@@ -747,12 +747,13 @@ async function runTalk(s){
   if(txt.split(/\s+/).length<12&&/\b(bye|goodbye|see you|i have to go|let's stop)\b/i.test(txt)){
    const m="Aw, it was really nice talking to you. Bye for now, see you soon!";ST.emoOv={k:'happy',until:Date.now()+4000};showQ(m);setState('say');await say(m);return}
   setState('think');setButtons({});showQ('');showHint('');
-  const raw=await aiAsk({mode:'talk',lang:'en',messages:hist.slice(-16)},25000);
+  const raw=await aiAsk({mode:'talk',lang:'en',messages:hist.slice(-30)},25000);
   if(s.abort)return;
   let r=raw||'',emo='';
   const mt=/^\s*\[(\w+)\]\s*/.exec(r);if(mt){emo=mt[1].toLowerCase();r=r.slice(mt[0].length)}
   r=r.replace(/\[\w+\]/g,'').replace(/\s+/g,' ').trim();
-  if(!r){const fb=["Interesting. Can you tell me more about that?","I see. What made you feel that way?","Thanks for sharing. What do you usually do in your free time?","That sounds nice. How often do you do that?"];r=fb[hist.length%fb.length];emo='friendly'}
+  if(!r){ /* связь или лимит: честно говорим об этом и не засоряем память разговора */
+   hist.pop();const m='Sorry, I could not get an answer just now. Please say that again in a moment.';showQ(m);setState('say');await new Promise(k=>setTimeout(k,3500));continue}
   hist.push({role:'assistant',content:r});
   talkFix(r);
   ST.emoOv={k:EMOMAP[emo]||'friendly',until:Date.now()+Math.min(7000,1800+r.length*60)};
