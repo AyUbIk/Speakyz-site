@@ -361,7 +361,7 @@ function stopRec(A){
 
 /* ---------- язык, на котором говорит ученик в свободном разговоре ---------- */
 function talkLang(){let v='en';try{v=localStorage.getItem('sz_talk_lang')||'en'}catch(e){}return{en:'en-GB',ru:'ru-RU',uz:'uz-UZ'}[v]||'en-GB'}
-function talkChip(on){window.szTalkOn=!!on}
+function talkChip(on){window.szTalkOn=!!on;document.body.classList.toggle('szTalking',!!on)}
 /* ---------- speech recognition (per answer, restarts itself) ---------- */
 function startSR(A){
  if(!SRC||!A.listening)return;
@@ -705,8 +705,8 @@ function talkUI(){talkN=0;talkF=0;let box=document.getElementById('arTalk');if(b
  box=document.createElement('div');box.id='arTalk';box.innerHTML='<div class="arstat"><span></span><span></span></div><div class="aryou" hidden><small></small><p></p></div><div class="arfix" hidden><small></small><p></p></div>';
  U.Q.parentNode.insertBefore(box,U.Q.nextSibling);talkStat()}
 function talkStat(){const d=TU[L]||TU.en,s=document.querySelectorAll('#arTalk .arstat span');if(s.length){s[0].textContent=d[2]+': '+talkN;s[1].textContent=d[3]+': '+talkF}}
-function talkSaid(t){talkN++;const b=document.querySelector('#arTalk .aryou');if(!b)return;b.hidden=false;b.firstChild.textContent=(TU[L]||TU.en)[0];b.lastChild.textContent=t.slice(0,220);document.querySelector('#arTalk .arfix').hidden=true;talkStat()}
-function talkFix(r){const m=/Quick fix:\s*(.+?['’"”»]\s*[.!])(?:\s|$)/i.exec(r)||/Quick fix:\s*([^.!?]+[.!?])/i.exec(r),b=document.querySelector('#arTalk .arfix');if(!b||!m)return;talkF++;b.hidden=false;b.firstChild.textContent=(TU[L]||TU.en)[1];b.lastChild.textContent=m[1];talkStat()}
+function talkSaid(t){const k=ST.sess;if(k){k.talk=k.talk||{you:[],fix:[]};k.talk.you.push(t)}talkN++;const b=document.querySelector('#arTalk .aryou');if(!b)return;b.hidden=false;b.firstChild.textContent=(TU[L]||TU.en)[0];b.lastChild.textContent=t.slice(0,220);document.querySelector('#arTalk .arfix').hidden=true;talkStat()}
+function talkFix(r){const m=/Quick fix:\s*(.+?['’"”»]\s*[.!])(?:\s|$)/i.exec(r)||/Quick fix:\s*([^.!?]+[.!?])/i.exec(r),b=document.querySelector('#arTalk .arfix');if(!b||!m)return;const k=ST.sess;if(k&&k.talk)k.talk.fix.push(m[1]);talkF++;b.hidden=false;b.firstChild.textContent=(TU[L]||TU.en)[1];b.lastChild.textContent=m[1];talkStat()}
 (function(){const s=document.createElement('style');s.textContent=`
 #arRoom{--ec:#2A3CFF;isolation:isolate}
 #arRoom::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-color:var(--ec);opacity:.34;-webkit-mask:radial-gradient(70% 48% at 50% 24%,#000,transparent);mask:radial-gradient(70% 48% at 50% 24%,#000,transparent);transition:background-color 1s}
@@ -717,17 +717,49 @@ function talkFix(r){const m=/Quick fix:\s*(.+?['’"”»]\s*[.!])(?:\s|$)/i.exe
 #arTalk .aryou,#arTalk .arfix{text-align:left;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);animation:arIn .35s ease both}
 #arTalk .arfix{background:rgba(255,214,10,.14);border-color:rgba(255,214,10,.5)}
 #arTalk small{display:block;font-weight:800;font-size:12px;opacity:.7}#arTalk p{margin:2px 0 0;font-size:15px;line-height:1.4}
-body:has(#szTalkLang) .stkov{visibility:hidden!important;pointer-events:none!important}
-body:has(#szTalkLang) #arRoom .arstage>*{flex-shrink:0}
-body:has(#szTalkLang) #arRoom #arOrb{height:clamp(130px,20vh,240px)}
-body:has(#szTalkLang) #arRoom .arq{font-size:clamp(1rem,2.4vh,1.3rem);line-height:1.35}
-body:has(#szTalkLang) #arRoom .arhint,body:has(#szTalkLang) #arRoom .arlive{display:none}
+body.szTalking .stkov{visibility:hidden!important;pointer-events:none!important}
+body.szTalking #arRoom .arstage>*{flex-shrink:0}
+body.szTalking #arRoom #arOrb{height:clamp(130px,20vh,240px)}
+body.szTalking #arRoom .arq{font-size:clamp(1rem,2.4vh,1.3rem);line-height:1.35}
+body.szTalking #arRoom .arhint,body.szTalking #arRoom .arlive{display:none}
 #arTalk .arfix{order:1}#arTalk .aryou{order:2}#arTalk .arstat{order:3}
-body:has(#szTalkLang) #arRoom .arstage{overflow-y:auto;justify-content:flex-start;padding-top:56px}
+body.szTalking #arRoom .arstage{overflow-y:auto;justify-content:flex-start;padding-top:8px}
 @keyframes arIn{from{opacity:0;transform:translateY(10px)}}`+(XMAS?`
 #arRoom::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(3px 3px at 70% 60%,rgba(255,255,255,.8),transparent),radial-gradient(1.5px 1.5px at 45% 80%,#fff,transparent),radial-gradient(2.5px 2.5px at 85% 15%,rgba(255,255,255,.7),transparent);background-size:260px 260px;animation:arSnow 14s linear infinite;opacity:.55}
 @keyframes arSnow{to{background-position:60px 260px}}@media(prefers-reduced-motion:reduce){#arRoom::after{animation:none}}`:'');document.head.appendChild(s)})();
 const EMOMAP={happy:'happy',laugh:'happy',surprised:'curious',curious:'curious',worried:'worry',thinking:'think',friendly:'friendly',cheer:'cheer',celebrate:'celebrate'};
+/* браузер не уверен в словах: тот же звук распознаёт сервер (точнее). Если не вышло, остаётся вариант браузера */
+async function sharper(blob,fallback){
+ try{const wav=await toWav(blob);if(wav.size>9e6)return fallback;
+  const b64=await new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]||'');fr.onerror=rej;fr.readAsDataURL(wav)});
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),7000);let r;
+  try{r=await fetch((window.SZ_API||'')+'/api/transcribe',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mime:'audio/wav',audio:b64}),signal:ac.signal})}finally{clearTimeout(tm)}
+  if(!r.ok)return fallback;const d=await r.json(),t=String(d&&d.text||'').replace(/\s+/g,' ').trim();
+  return t&&/[a-z]/i.test(t)?t:fallback}catch(e){return fallback}}
+/* разбор свободного разговора */
+const TR={ru:{h:'Разбор разговора',n:'Ваших реплик',w:'Слов сказано',u:'Разных слов',a:'Слов в реплике',f:'Исправления',nf:'Ошибок по ходу разговора не отмечено.',y:'Что вы говорили',ai:'Получить оценку ИИ',wait:'Анализирую…',err:'Не удалось получить оценку: лимит или связь. Попробуйте позже.',note:'Оценка по расшифровке, ориентир. Произношение не оценивается.',s:'Сильные стороны',up:'Как поднять балл',c:'Закрыть'},
+ uz:{h:'Suhbat tahlili',n:'Replikalaringiz',w:'Aytilgan soʻzlar',u:'Turli soʻzlar',a:'Replikada soʻz',f:'Tuzatishlar',nf:'Suhbat davomida xato belgilanmadi.',y:'Siz aytganlar',ai:'AI bahosini olish',wait:'Tahlil qilinyapti…',err:'Baho olinmadi: limit yoki aloqa. Keyinroq urinib koʻring.',note:'Baho matn boʻyicha, taxminiy. Talaffuz baholanmaydi.',s:'Kuchli tomonlar',up:'Ballni qanday oshirish',c:'Yopish'},
+ en:{h:'Conversation review',n:'Your turns',w:'Words spoken',u:'Different words',a:'Words per turn',f:'Corrections',nf:'No mistakes were flagged during the chat.',y:'What you said',ai:'Get AI assessment',wait:'Analysing…',err:'Could not get an assessment: limit or connection. Try later.',note:'Estimate from the transcript only. Pronunciation is not assessed.',s:'Strengths',up:'How to score higher',c:'Close'}};
+function talkReport(k){
+ const t=TR[L]||TR.en,R=U.arReport,words=k.you.join(' ').toLowerCase().match(/[a-z']+/g)||[];
+ U.arLobby.hidden=true;R.hidden=false;R.textContent='';
+ const add=(tag,cls,text,par)=>{const n=el(tag,cls,text);(par||R).appendChild(n);return n};
+ add('h2','',t.h);const g=add('div','tkg');
+ [[t.n,k.you.length],[t.w,words.length],[t.u,new Set(words).size],[t.a,Math.round(words.length/Math.max(1,k.you.length))],[t.f,k.fix.length]].forEach(x=>{const d=add('div','',undefined,g);add('small','',x[0],d);add('b','',String(x[1]),d)});
+ const box=(h,items)=>{const d=add('div','tkb');add('h3','',h,d);const u=add('ul','',undefined,d);items.forEach(x=>add('li','',x,u));return d};
+ box(t.f,k.fix.length?k.fix:[t.nf]);box(t.y,k.you);
+ const out=add('div','');const btn=add('button','btn y',t.ai);btn.type='button';
+ btn.onclick=async()=>{btn.disabled=true;btn.textContent=t.wait;
+  const v=await aiAsk({mode:'arena',lang:L,messages:[{role:'user',content:('Free spoken conversation practice, not a test. Pace and pauses were not measured. Learner turns:\n'+k.you.map((x,i)=>(i+1)+'. '+x).join('\n')).slice(0,9000)}]},50000);
+  if(!v||typeof v!=='object'){btn.disabled=false;btn.textContent=t.ai;out.textContent=t.err;return}
+  btn.remove();out.textContent='';const c=add('div','tkb',undefined,out);
+  if(v.overall!=null)add('h3','','Band ≈ '+v.overall+(v.bands?'  (FC '+v.bands.fc+' · LR '+v.bands.lr+' · GRA '+v.bands.gra+')':''),c);
+  if(v.summary)add('p','',String(v.summary),c);
+  const list=(h,a)=>{if(!a||!a.length)return;add('h3','',h,c);const u=add('ul','',undefined,c);a.forEach(x=>add('li','',typeof x==='string'?x:[x.quote,x.better].filter(Boolean).join(' → ')+(x.why?' — '+x.why:''),u))};
+  list(t.s,v.strengths);list(t.f,v.fixes);list(t.up,v.band_up);add('p','note',t.note,c)};
+ const close=add('button','btn g',t.c);close.type='button';close.onclick=()=>{R.hidden=true;R.textContent='';renderLobby()};
+ window.scrollTo(0,0)}
+(function(){const s=document.createElement('style');s.textContent='.tkg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}.tkg>div,.tkb{padding:14px 16px;border-radius:18px;border:1px solid rgba(127,127,127,.3)}.tkg small{display:block;opacity:.7}.tkg b{font-size:1.7rem}.tkb{margin:0 0 12px}.tkb ul{margin:6px 0 0;padding-left:18px}.tkb li{margin:4px 0}#arena .tkg~button{margin:4px 8px 24px 0}';document.head.appendChild(s)})();
 async function runTalk(s){
  const hist=[],lab={ru:'Свободный разговор',uz:'Erkin suhbat',en:'Free talk'};
  U.Part.textContent=lab[L]||lab.en;ST.curQ='';
@@ -737,7 +769,10 @@ async function runTalk(s){
  while(!s.abort){
   const A=await listen({part:0,q:'',max:120,warm:true});
   if(s.abort)return;
-  const txt=A&&A.text?A.text:'';
+  let txt=A&&A.text?A.text:'';
+  if(txt&&A.blob){const c=[];(A.insts||[]).forEach(i=>Object.values(i.conf||{}).forEach(v=>c.push(v)));
+   if(!c.length||Math.min(...c)<0.82){setState('think');txt=await sharper(A.blob,txt)}}
+  if(s.abort)return;
   if(!txt){
    silent++;
    if(silent>=3){const m="Are you still there? Let's take a break. Come back whenever you like!";showQ(m);setState('say');await say(m);return}
@@ -790,7 +825,7 @@ async function endSession(s){
  if(ST.sayCancel)ST.sayCancel();
  releaseMic();
  const useful=s.answers.filter(a=>!a.warm&&(a.words>0||a.span>0));
- if(s.mode==='talk'){if(!s.abort){setState('wrap');await sleep(900)}closeRoom();ST.sess=null;renderLobby();return}
+ if(s.mode==='talk'){if(!s.abort){setState('wrap');await sleep(900)}closeRoom();ST.sess=null;renderLobby();if(s.talk&&s.talk.you.length&&!(s.abort&&!s.wantReport)&&location.hash==='#arena')talkReport(s.talk);return}
  if(s.abort&&!s.wantReport){closeRoom();ST.sess=null;return}
  if(!s.abort){setState('wrap');await sleep(1100)}
  closeRoom();ST.sess=null;
@@ -810,7 +845,7 @@ function bindRoom(){
  U.Skip.onclick=()=>{const s=ST.sess;if(s&&s.skipPrep)s.skipPrep()};
  U.X.onclick=()=>{U.Exit.hidden=false;try{U.ExB.focus()}catch(e){}};
  U.ExB.onclick=()=>{U.Exit.hidden=true};
- U.ExR.onclick=()=>{const s=ST.sess;const has=s&&(s.answers.some(a=>!a.warm&&a.words>0)||(ST.cur&&liveText(ST.cur).trim()));if(has)abortSession(true);else abortSession(false)};
+ U.ExR.onclick=()=>{const s=ST.sess;const has=s&&((s.talk&&s.talk.you.length)||s.answers.some(a=>!a.warm&&a.words>0)||(ST.cur&&liveText(ST.cur).trim()));if(has)abortSession(true);else abortSession(false)};
  U.ExN.onclick=()=>abortSession(false);
  document.addEventListener('keydown',e=>{
   if(U.Room.hidden)return;
